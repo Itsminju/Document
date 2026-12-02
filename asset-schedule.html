@@ -152,6 +152,7 @@
       <tr class="chg" id="scope-17"><td>17</td><td>게재 기간 관리 팝업</td><td><span class="tag new">신규</span></td><td>초기화 버튼<span class="edit-mark">261126_수정</span></td><td><span class="chg-in">[초기화]: 소재그룹 목록 "게재 기간" 제목 옆. 모든 소재그룹 게재 기간을 광고그룹 기간으로 일괄 변경 (컨펌 후, 저장 전까지 미반영)</span><span class="edit-mark">261112_수정</span> <span class="chg-in">기간 설정 토글도 모두 OFF</span><span class="edit-mark">261127_수정</span><br><span class="chg-in">[게재기간 반영] 버튼 삭제. 소재그룹 행의 게재 기간을 바꾸면(날짜 · 시 선택, 종료일 없음, 초기화) 그리드 · 행 경고를 바로 다시 표시 (저장 안 함)</span><span class="edit-mark">261126_수정</span></td><td><span class="chg-in">5-3, 5-4</span></td></tr>
       <tr class="chg" id="scope-18"><td>18</td><td>게재 기간 관리 팝업</td><td><span class="tag new">신규</span></td><td><span class="chg-in">기간 설정 YN 표시</span><span class="edit-mark">261126_수정</span></td><td><span class="chg-in">소재그룹 명 오른쪽에 "기간 설정" 열</span><span class="edit-mark">261126_수정</span> <span class="chg-in">토글로 표시 (ON = Y, OFF = N)</span><span class="edit-mark">261127_수정</span><br><span class="chg-in">Y: 게재 기간을 직접 설정한 소재그룹 (광고 기간이 바뀌어도 유지) · N: 광고그룹 기간을 따르는 소재그룹</span><br><span class="chg-in">팝업 오픈 시 저장된 값 표시. 토글을 눌러 변경: ON → OFF 시 게재 기간을 광고그룹 기간으로 되돌림, OFF → ON은 기간 그대로<br>[초기화] 시 모든 행 OFF. 게재 기간을 직접 바꿔도 토글은 그대로이며, 직접 수정한 행은 토글과 관계없이 저장 시 Y</span><span class="edit-mark">261127_수정</span><br><span class="chg-in">광고 기간 수정 → [다음]으로 연 팝업과 [게재 기간 관리]로 연 팝업은 같은 팝업이므로 두 곳 모두 표시<br>광고그룹 기간 수정으로 바뀐 행의 안내 문구("광고그룹 기간 수정으로 소재 그룹 게재 기간이 수정되었습니다.")는 제공하지 않음</span></td><td><span class="chg-in">3-4, 5-4</span></td></tr>
       <tr class="chg" id="scope-19"><td>19</td><td>게재 기간 관리 팝업</td><td><span class="tag new">신규</span></td><td><span class="chg-in">소재그룹 정렬</span><span class="edit-mark">261201_수정</span></td><td><span class="chg-in">정렬: 사용 여부 &gt; 등록일<br>사용 여부: ON 소재그룹 먼저, OFF 소재그룹 다음 · 사용 여부가 같으면 등록일 최신 순 (최근 등록한 소재그룹이 위)<br>팝업 오픈 시 정렬, 팝업에서 게재 기간 · 토글을 바꿔도 순서 그대로<br>광고 기간 수정 → [다음]으로 연 팝업과 [게재 기간 관리]로 연 팝업 모두 같음</span><span class="edit-mark">261201_수정</span></td><td><span class="chg-in">5-4</span></td></tr>
+      <tr class="chg" id="scope-20"><td>20</td><td>광고그룹 목록 &gt; 광고 일정 팝업</td><td><span class="tag mod">변경</span></td><td><span class="chg-in">[적용] → 게재 기간 관리 팝업 연결</span><span class="edit-mark">261202_수정</span></td><td><span class="chg-in">⚙ 메뉴 &gt; [광고 일정] 또는 광고일정 컬럼 클릭 시 광고 일정 팝업(기존) 오픈<br>[적용] 클릭 시 광고 일정은 아직 저장하지 않고 게재 기간 관리 팝업 오픈 (광고 기간 수정 [다음]과 같은 흐름)<br>팝업의 광고 일정 · 그리드 · 미소진 위험 행은 새 광고 일정 기준. 게재 기간은 저장된 값 그대로 (미리 채우는 값 없음)<br>[저장] 시 광고 일정과 게재 기간을 함께 저장, × · Esc는 광고 일정 변경도 취소<br>이 경로에서는 광고 일정 변경 경고 얼럿 없음</span><span class="edit-mark">261202_수정</span></td><td><span class="chg-in">2-2, 7, 7-1, 3-4</span></td></tr>
     </table>
     <p class="note">12~15는 「소재그룹 게재기간 · 시간대 필터 표시 방안(수정안)」 내용입니다. <span class="chg-in">데모 · 화면설계서에 12~14, 16 반영. 15 광고 일정 변경 안내는 화면설계서 1-3 · 1-4에만 반영 (데모 제외) (괄호 안은 수정안의 배지)</span><span class="edit-mark">261112_수정</span></p>
     <div class="btns">
@@ -234,7 +235,7 @@
       <tr><th style="width:170px">처리 위치</th><th>내용</th></tr>
       <tr><td>게재 기간 관리 팝업</td><td>광고 기간 아래에 <span class="chg-in">"광고 일정: 평일 / 주말 / 수동 설정 [상세 보기]" + 빨간 미소진 주의 문구 (광고 일정 "전체"면 "전체 (요일·시간 제한 없음)")</span><span class="edit-mark">261105_수정</span>.<br><span class="chg-in">팝업 오픈 시와 게재 기간을 바꿀 때마다</span><span class="edit-mark">261126_수정</span> 겹침 없는 행은 빨간 배경 + 경고 문구.<br><span class="chg-in">게재 기간이 광고 기간을 일부라도 벗어나는 행도 같은 빨간 배경 + 경고 문구 (그리드 빨간 테두리 · 목록 ⚠ 문구는 광고 기간과 전혀 겹치지 않을 때만)</span><span class="edit-mark">261126_수정</span><br>[저장] 시 겹침 없는 소재그룹을 모아 "노출되지 않는 소재그룹이 있습니다" 안내 → [게재기간 수정] / [그대로 저장] <span class="chg-in">컨펌</span><span class="edit-mark">261112_수정</span>.<br>광고 기간 수정 → [다음]으로 연 팝업에도 같은 검증을 적용합니다.<br><span class="chg-in">광고 기간과 겹치지 않는 게재 기간은 광고 일정 그리드에 "노출되지 않는 게재 기간"(빨간 테두리)으로 표시합니다. 광고 일정이 "전체"면 그리드가 없어 표시하지 않습니다.</span><span class="edit-mark">261112_수정</span></td></tr>
       <tr><td>소재그룹 목록 상태 컬럼</td><td>상태값은 그대로 두고 아래에 문구만 추가 (아래 표시 기준).<br>겹침 없음 경고는 원인이 게재 기간인지 광고 일정인지 알 수 없으므로 "게재기간 수정 필요"처럼 원인을 단정하는 문구는 쓰지 않습니다.</td></tr>
-      <tr><td>광고 일정 변경</td><td><span class="chg-in">광고 일정을 바꿔 저장하면 소재그룹별 검사 없이 경고 얼럿만 노출 ([완료], 평일 · 주말 변경 저장 시)<br>노출되지 않게 된 소재그룹은 목록 상태 컬럼 ⚠ 문구로 확인</span><span class="edit-mark">261112_수정</span></td></tr>
+      <tr><td>광고 일정 변경</td><td><span class="chg-in">광고 일정을 바꿔 저장하면 소재그룹별 검사 없이 경고 얼럿만 노출 ([완료], 평일 · 주말 변경 저장 시)<br>노출되지 않게 된 소재그룹은 목록 상태 컬럼 ⚠ 문구로 확인</span><span class="edit-mark">261112_수정</span><br><span class="chg-in">광고그룹 목록 &gt; 광고 일정 팝업에서 바꾸면 얼럿 대신 [적용] → 게재 기간 관리 팝업에서 새 광고 일정 기준으로 확인 · 조정 후 함께 저장 (02-20)</span><span class="edit-mark">261202_수정</span></td></tr>
     </table>
 
     <table class="t" style="margin-top:12px">
@@ -285,7 +286,7 @@
       <tr class="chg" id="case-28"><td>28</td><td>겹침 없음<br>(예: 게재 기간 11-10(화) 01:00 ~ 04:59, 화요일 노출 09~12시)</td><td>팝업: 행 빨간 배경 + 안내 문구, [저장] 시 <span class="chg-in">컨펌 ([게재기간 수정] / [그대로 저장])</span><span class="edit-mark">261112_수정</span>.<br>그대로 저장하면 목록에 <span class="chg-in">"⚠ 미소진 위험이 있는 소재그룹입니다."</span><span class="edit-mark">261112_수정</span></td><td><span class="tag ok">확정</span></td></tr>
       <tr class="chg" id="case-29"><td>29</td><td>광고 기간 수정 → [다음] 팝업에서 겹침 없는 소재그룹이 생김<br>(미리 채워진 값, 광고 기간이 줄어 비교 구간이 바뀐 경우 포함)</td><td>28과 같은 검증. <span class="chg-in">[그대로 저장] 시 광고 기간과 함께 저장</span><span class="edit-mark">261112_수정</span></td><td><span class="tag ok">확정</span></td></tr>
       <tr class="chg" id="case-30"><td>30</td><td>게재 기간이 광고 기간과 전혀 겹치지 않음 (케이스 5)</td><td><span class="chg-in">게재 기간 관리 팝업의 광고 일정 그리드에 "노출되지 않는 게재 기간"(빨간 테두리)으로 표시<br>광고 일정 "전체"면 그리드 없음<br>목록 상태 컬럼에 "⚠ 미소진 위험이 있는 소재그룹입니다."</span><span class="edit-mark">261112_수정</span><br><span class="chg-in">팝업 행 빨간 배경 + 경고 문구 (케이스 5)</span><span class="edit-mark">261126_수정</span></td><td><span class="tag ok">확정</span></td></tr>
-      <tr class="chg" id="case-31"><td>31</td><td>광고 일정을 바꿔 겹침이 0이 되는 소재그룹이 생김</td><td><span class="chg-in">광고 일정 변경 저장 시 경고 얼럿만 노출 (소재그룹별 검사 없음). 노출되지 않게 된 소재그룹은 목록 ⚠ 문구로 확인</span><span class="edit-mark">261112_수정</span></td><td><span class="tag ok">확정</span></td></tr>
+      <tr class="chg" id="case-31"><td>31</td><td>광고 일정을 바꿔 겹침이 0이 되는 소재그룹이 생김</td><td><span class="chg-in">광고 일정 변경 저장 시 경고 얼럿만 노출 (소재그룹별 검사 없음). 노출되지 않게 된 소재그룹은 목록 ⚠ 문구로 확인</span><span class="edit-mark">261112_수정</span><br><span class="chg-in">광고그룹 목록 &gt; 광고 일정 팝업에서 바꾸면 [적용] → 게재 기간 관리 팝업에서 행 빨간 배경 + 경고 문구로 확인 (02-20)</span><span class="edit-mark">261202_수정</span></td><td><span class="tag ok">확정</span></td></tr>
       <tr class="chg" id="case-32"><td>32</td><td><span class="chg-in">종료됨 / 게재기간 아님(만료)</span><span class="edit-mark">261119_수정</span></td><td>시간대 문구 없이 상태값만 표시</td><td><span class="tag prop">수정안</span></td></tr>
       <tr class="chg" id="case-33"><td>33</td><td>중지됨 · 일시정지 · 제한됨</td><td><span class="chg-in">상태값만 표시. 시간대 문구 없음, 게재 기간이 아니어도 "게재기간 아님" 표시 없음</span><span class="edit-mark">261112_수정</span></td><td><span class="tag ok">확정</span></td></tr>
       <tr class="chg" id="case-34"><td>34</td><td>지난 구간에서만 겹치고 남은 구간은 겹치지 않음</td><td>저장된 값끼리 비교하므로 겹침 있음으로 판단, "⏱ 시간대 필터 적용" 표시.<br>남은 기간에는 노출 없음 (26과 같은 일부 겹침으로 봄)</td><td><span class="tag keep">범위 외</span></td></tr>
@@ -376,6 +377,7 @@
       <tr class="chg"><td>34</td><td>2026-11-26</td><td>게재 기간 관리 팝업 (3-4 · 5 공통)</td><td><ul class="plain"><li>[게재기간 반영] 버튼 삭제 → 게재 기간을 바꾸면 그리드 · 행 경고 바로 갱신</li><li>"광고그룹 기간 수정으로 … 수정되었습니다." 안내 삭제 (제공 불가)</li><li>소재그룹 명 옆 "기간 설정" Y / N 열 추가 (저장된 값만 표시)</li><li>광고 기간을 일부라도 벗어난 행: 빨간 배경 + 경고 (그리드 · 목록 ⚠는 기존대로)</li><li>데모 · 케이스 16: 남아 있던 [이전] 버튼 · "변경 전" 줄 삭제</li><li>화면설계서 디스크립션: 수정한 줄 붉은 글씨 + "(26.11.26 수정)"</li></ul></td><td>02-13 · 02-17 · 02-18, 03, 04 ④ · 케이스 5 · 10 · 16 · 30 / 데모 / 화면설계서 3-4, 5, 5-3, 5-4, 5-6, 5-7</td></tr>
       <tr class="chg"><td>35</td><td>2026-11-27</td><td>게재 기간 관리 팝업: 기간 설정 토글</td><td><ul class="plain"><li>기간 설정 Y / N 글자 → 토글 (ON = Y, OFF = N), 눌러서 변경</li><li>ON → OFF: 게재 기간을 광고그룹 기간으로 되돌림 / OFF → ON: 기간 그대로</li><li>[초기화] 시 모든 행 OFF</li><li>저장: 기간을 직접 고친 행은 토글과 관계없이 Y, 그 외는 토글 상태대로</li></ul></td><td>02-17 · 02-18, 03 / 데모 / 화면설계서 3-4, 5-4, 5-7</td></tr>
       <tr class="chg"><td>36</td><td>2026-12-01</td><td>게재 기간 관리 팝업: 소재그룹 정렬</td><td><ul class="plain"><li>정렬: 사용 여부 &gt; 등록일</li><li>ON 먼저 → 같으면 최근 등록 순</li><li>팝업 오픈 시 정렬, 기간 · 토글을 바꿔도 순서 그대로 (3-4 · 5 공통)</li></ul></td><td>02-19 / 데모 / 화면설계서 5-4</td></tr>
+      <tr class="chg"><td>37</td><td>2026-12-02</td><td>광고 일정 팝업 → 게재 기간 관리 팝업</td><td><ul class="plain"><li>광고그룹 목록 광고 일정 팝업(⚙ 메뉴 · 광고일정 클릭) [적용] → 게재 기간 관리 팝업 (광고 기간 [다음]과 같은 흐름)</li><li>팝업은 새 광고 일정 기준으로 그리드 · 미소진 위험 행 표시, 게재 기간은 그대로</li><li>[저장] 시 광고 일정과 함께 저장, 이 경로는 경고 얼럿 없음</li></ul></td><td>02-20, 04 ④ · 케이스 31 / 데모 / 화면설계서 2-2, 7, 7-1</td></tr>
     </table>
   </div>
 
@@ -678,6 +680,14 @@
   .apd .ft button{border:0;background:none;color:var(--blue);padding:8px 14px;cursor:pointer;font-size:11px;border-radius:4px}
   .apd .ft button:hover{background:#eef4ff}
   .apd .err{color:var(--red);font-size:11px;margin-top:8px}
+  /* 광고 일정 팝업 (기존 화면 재현) */
+  .scd{width:480px}
+  .scd .hd{display:flex;justify-content:space-between;align-items:center}
+  .scd .x{border:0;background:none;font-size:18px;line-height:1;cursor:pointer;color:#555}
+  .scd .bd2{display:block;padding:12px 20px}
+  .apd .ft button:disabled{color:#b8cdf5;background:none;cursor:default}
+  .gd.ed td{cursor:pointer;width:12px;height:12px}
+  .schb{border:0;background:none;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer;font-size:inherit}
   .cf{padding:18px 20px 6px;font-size:12px;line-height:1.7}
   .cf .chg{background:#f7f8fa;border-radius:6px;padding:8px 12px;margin:8px 0 12px}
   .cf table{width:100%;border-collapse:collapse;font-size:11px;margin:6px 0 12px}
@@ -718,7 +728,7 @@
 <div class="switch">
   데모 화면
   <button data-s="ad">광고그룹 등록 · 광고 기간</button>
-  <button data-s="adlist">광고그룹 목록 · 광고 기간 수정</button>
+  <button data-s="adlist">광고그룹 목록 · 광고 기간 · 일정 수정</button>
   <button data-s="list" class="on">소재그룹 목록</button>
   <span class="n" id="howto"></span>
 </div>
@@ -807,6 +817,7 @@
   </div>
 </div>
 <div class="dim hide" id="dimAd"><div class="apd" id="apd" role="dialog" aria-modal="true" aria-label="광고 기간"></div></div>
+<div class="dim hide" id="dimSc"><div class="apd scd" id="scd" role="dialog" aria-modal="true" aria-label="광고일정"></div></div>
 
 <div class="dim hide" id="dim"><div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="소재그룹 게재 기간 관리"></div></div>
 <div class="dim hide" id="dimCf"><div class="cfm" id="cfm" role="alertdialog" aria-modal="true" aria-label="노출되지 않는 소재그룹 안내"></div></div>
@@ -929,7 +940,7 @@ const fromP = (s, e) => ({ sd: dateOf(s), sh: s ? s.slice(11, 13) : '00', ed: da
 // ===== 화면 전환 (데모 내부) =====
 const HOWTO = {
   ad: '기존 화면 재현. 신규 안내 문구 추가, 광고 일정에서 "전체" 외(평일·주말·수동 설정) 선택 시 미소진 주의 문구 노출 (그 외 동작 없음)',
-  adlist: '사용법: 광고기간 옆 ✎ 클릭 → 기간 수정 후 [다음] → 게재 기간 관리 팝업에서 소재그룹 기간 조정·저장. 기간 설정 N 소재그룹만 새 광고 기간을 따라 미리 채워짐 (기간 설정 Y 소재그룹은 유지, 팝업의 소재그룹 명 옆에 Y / N 표시)',
+  adlist: '사용법: 광고기간 옆 ✎ 클릭 → 기간 수정 후 [다음] → 게재 기간 관리 팝업에서 소재그룹 기간 조정·저장. 기간 설정 N 소재그룹만 새 광고 기간을 따라 미리 채워짐 (기간 설정 Y 소재그룹은 유지, 팝업의 소재그룹 명 옆에 Y / N 표시). 광고일정(전체 · 수동 설정 · 평일) 클릭 → 일정 선택 후 [적용] → 게재 기간 관리 팝업에서 새 광고 일정 기준으로 확인·저장',
   list: '사용법: [게재 기간 관리] 버튼 클릭 → 팝업에서 수정·저장. 버튼은 광고그룹을 선택했을 때만 활성. 광고 일정: 데모_전체(제한 없음), 데모_수동 설정(시간대 필터), 데모_요일 설정(평일). 팝업 소재그룹 순서: ON 먼저 → 최근 등록 순 (목록에서 ON/OFF를 바꾸고 다시 열면 확인). 기존 화면은 그림만 재현, 수치는 예시값'
 };
 function showScreen(s) {
@@ -996,13 +1007,15 @@ $('#btnManage').onclick = () => agFilter ? openModal(agFilter, null) : alert('�
 // ===== 게재 기간 관리 팝업 =====
 let M = null; // { a, draft, focus }
 // pend: 광고 기간 수정 팝업에서 [다음]으로 넘어온 경우 { start, end } — 수정 이력 없는 소재그룹은 새 광고 기간을 따른 값을 미리 채움
+//       광고 일정 팝업에서 [적용]으로 넘어온 경우 { schedule } — 새 광고 일정으로 그리드 · 미소진 위험 행 표시, 게재 기간은 저장된 값 그대로
 function openModal(agId, focusNo, pend) {
   const src = adOf(agId);
-  const a = pend ? { ...src, start: pend.start, end: pend.end } : src;
+  const bySched = !!pend && 'schedule' in pend;
+  const a = !pend ? src : bySched ? { ...src, schedule: pend.schedule } : { ...src, start: pend.start, end: pend.end };
   const draft = {};
   // on: 기간 설정 토글 (팝업 오픈 시 저장된 값: 설정 Y = ON)
   cgsOf(agId).forEach(c => draft[c.no] = { ...fromP(c.start, c.end), tag: '', on: !!c.edited });
-  if (pend) planSync(src, pend.start, pend.end).forEach(x => draft[x.c.no] = { ...fromP(x.s, x.e), tag: '일괄 변경', on: false });
+  if (pend && !bySched) planSync(src, pend.start, pend.end).forEach(x => draft[x.c.no] = { ...fromP(x.s, x.e), tag: '일괄 변경', on: false });
   // 그리드 빨간 칸 · 행 경고는 항상 현재 입력값 기준 (게재 기간을 바꿀 때마다 바로 다시 표시)
   M = { a, src, draft, focus: focusNo, pend, grid: true }; // 광고 일정 그리드는 기본 펼침
   $('#dim').classList.remove('hide');
@@ -1012,7 +1025,7 @@ function openModal(agId, focusNo, pend) {
 // - ON → OFF: 해당 행 게재 기간을 광고그룹 기간으로 되돌림 / OFF → ON: 기간 그대로
 // - 게재 기간을 직접 바꿔도 토글은 그대로 (OFF 행도 입력 가능, 저장 시 Y)
 const ynOf = (c, d) => `<button type="button" class="tgl${d.on ? ' on' : ''}" role="switch" aria-checked="${d.on}" data-tgl="${c.no}" aria-label="${c.name} 기간 설정" title="기간 설정 ${d.on ? 'ON (Y)' : 'OFF (N)'}"></button>`;
-const closeModal = () => { $('#dim').classList.add('hide'); M = null; AP = null; }; // [다음]으로 연 경우 광고 기간 수정도 함께 취소
+const closeModal = () => { $('#dim').classList.add('hide'); M = null; AP = null; SC = null; }; // [다음] · [적용]으로 연 경우 광고 기간 · 광고 일정 수정도 함께 취소
 
 // 광고 기간을 일부라도 벗어나는 게재 기간: 시작일시가 광고 시작 전, 종료일시가 광고 종료 후, 광고 종료일이 있는데 종료일 없음
 // 광고 일정("전체" 포함)과 관계없이 팝업 행에 빨간 배경 + 경고 문구 (목록 ⚠ · 그리드는 전혀 겹치지 않을 때만)
@@ -1085,7 +1098,7 @@ function renderModal() {
     ${gpanel}
     <div style="height:16px"></div>
     <div class="ml">${rows}</div>
-    <div class="mf">${M.pend ? '' : '<button data-act="close">취소</button>'}<button class="save" data-act="save">저장</button></div>`; // [다음]으로 연 경우 [저장]만 (화면설계서 3-4)
+    <div class="mf">${M.pend ? '' : '<button data-act="close">취소</button>'}<button class="save" data-act="save">저장</button></div>`; // [다음] · [적용]으로 연 경우 [저장]만 (화면설계서 3-4)
 }
 
 $('#modal').addEventListener('change', e => {
@@ -1132,9 +1145,13 @@ function doSave() {
   // 설정 YN: 게재 기간을 직접 수정한 행은 토글과 관계없이 Y, 그 외는 토글 상태대로 (ON = Y, OFF = N)
   // 설정 Y는 이후 광고 기간이 바뀌어도 따라가지 않음
   cgsOf(M.a.id).forEach(c => { const d = M.draft[c.no], p = toP(d); c.start = p.start; c.end = p.end; c.edited = d.on || d.tag === '수정됨'; });
-  if (pend) { M.src.start = pend.start; M.src.end = pend.end; AP = null; renderAdList(); } // 광고 기간과 소재그룹 게재 기간을 함께 저장
+  const bySched = !!pend && 'schedule' in pend;
+  if (pend) { // 광고 기간(또는 광고 일정)과 소재그룹 게재 기간을 함께 저장
+    if (bySched) { M.src.schedule = pend.schedule; SC = null; } else { M.src.start = pend.start; M.src.end = pend.end; AP = null; }
+    renderAdList();
+  }
   closeModal(); renderList();
-  const t = $('#toast'); t.textContent = pend ? '광고 기간과 소재그룹 게재 기간이 저장되었습니다.' : '게재 기간이 저장되었습니다.'; t.classList.remove('hide');
+  const t = $('#toast'); t.textContent = !pend ? '게재 기간이 저장되었습니다.' : bySched ? '광고 일정과 소재그룹 게재 기간이 저장되었습니다.' : '광고 기간과 소재그룹 게재 기간이 저장되었습니다.'; t.classList.remove('hide');
   setTimeout(() => t.classList.add('hide'), 2000);
 }
 
@@ -1192,10 +1209,13 @@ function renderAdList() {
     <td>${a.no}</td><td class="lnk">${a.campaign}</td><td class="lnk">${a.budget}<br><span style="color:#555">자동분배</span></td>
     <td class="${a.adStatus === '운영 중' ? 'st run' : 'st'}">${a.adStatus}</td><td class="lnk">기본</td>
     <td class="per"><span class="lnk" style="text-decoration:underline">${a.start}<br>~ ${a.end || '종료일 미설정'}</span><button class="pen" data-ag="${a.id}" aria-label="${a.name} 광고 기간 수정" title="광고 기간 수정">✎</button></td>
-    <td class="lnk">${a.schedule ? a.schedule.type : '전체'}</td><td>0</td><td>0</td><td style="color:var(--red)">0</td></tr>`).join('');
+    <td><button class="schb" data-sch="${a.id}" aria-label="${a.name} 광고 일정 수정" title="광고 일정 수정">${a.schedule ? a.schedule.type : '전체'}</button></td><td>0</td><td>0</td><td style="color:var(--red)">0</td></tr>`).join('');
   $('#tbAd').innerHTML = html;
 }
-$('#tbAd').addEventListener('click', e => { const b = e.target.closest('.pen'); if (b) openAdPeriod(b.dataset.ag); });
+$('#tbAd').addEventListener('click', e => {
+  const b = e.target.closest('.pen'); if (b) return openAdPeriod(b.dataset.ag);
+  const sc = e.target.closest('[data-sch]'); if (sc) openSched(sc.dataset.sch); // 광고일정 클릭 → 광고 일정 팝업
+});
 
 // ===== 광고 기간 수정 팝업 =====
 // [다음] 클릭 시 게재 기간 관리 팝업을 열어 소재그룹 게재 기간을 새 광고 기간 기준으로 설정한 뒤 함께 저장
@@ -1255,6 +1275,65 @@ $('#apd').addEventListener('click', e => {
   }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && AP) closeAdPeriod(); });
+
+// ===== 광고 일정 팝업 (광고그룹 목록 > 광고일정 클릭, ⚙ 메뉴 > [광고 일정]과 같은 기존 팝업) =====
+// [적용] 클릭 시 광고 일정은 아직 저장하지 않고 게재 기간 관리 팝업을 열어, 새 광고 일정 기준으로 확인 · 조정한 뒤 함께 저장
+// (광고 기간 수정 [다음]과 같은 흐름, 이 경로에서는 광고 일정 변경 경고 얼럿 없음)
+const STYPES = ['전체', '평일', '주말', '수동 설정'];
+const PRESET = { '평일': d => d < 5, '주말': d => d >= 5 };
+// 요일 × 시간 칸(7 × 24) ↔ 요일별 노출 구간 [시작시, 종료시] 목록
+const toMx = sc => DAYS.map((_, d) => Array.from({ length: 24 }, (_, h) => !sc || sc.grid[d].some(([f, t]) => h >= f && h <= t)));
+const fromMx = mx => mx.map(r => r.reduce((acc, on, h) => {
+  if (!on) return acc;
+  const last = acc[acc.length - 1];
+  if (last && last[1] === h - 1) last[1] = h; else acc.push([h, h]);
+  return acc;
+}, []));
+function schedFrom(type, mx) {
+  if (type === '전체') return null;
+  if (type === '수동 설정') return { type, grid: fromMx(mx) };
+  return { type, grid: DAYS.map((_, d) => PRESET[type](d) ? [[0, 23]] : []) };
+}
+let SC = null; // { a, type, mx, err }
+function openSched(agId) {
+  const a = adOf(agId);
+  // 수동 설정 칸은 현재 광고 일정에서 시작 (전체면 모든 칸 노출)
+  SC = { a, type: a.schedule ? a.schedule.type : '전체', mx: toMx(a.schedule), err: '' };
+  $('#dimSc').classList.remove('hide');
+  renderSched();
+}
+const closeSched = () => { $('#dimSc').classList.add('hide'); SC = null; };
+function renderSched() {
+  const changed = JSON.stringify(schedFrom(SC.type, SC.mx)) !== JSON.stringify(SC.a.schedule); // 바꾸지 않으면 [적용] 비활성
+  const head = '<tr><th></th>' + [0, 3, 6, 9, 12, 15, 18, 21].map(h => `<th colspan="3">${pad(h)}</th>`).join('') + '</tr>';
+  const grid = SC.type !== '수동 설정' ? '' : `<p class="lbl" style="margin-top:14px">요일 및 시간대 (칸을 눌러 노출 · 미노출 변경)</p>
+    <table class="gd ed" aria-label="요일 및 시간대 수정">${head}${DAYS.map((dn, d) => `<tr><th>${dn}</th>` + SC.mx[d].map((on, h) =>
+      `<td class="${on ? 'on' : ''}" data-c="${d}-${h}" title="${dn} ${pad(h)}시"></td>`).join('') + '</tr>').join('')}</table>`;
+  $('#scd').innerHTML = `
+    <div class="hd"><span>광고일정</span><button class="x" data-act="close" aria-label="닫기">×</button></div>
+    <div class="bd2">
+      <p class="lbl">설정</p>
+      ${STYPES.map(t => `<label class="rd"><input type="radio" name="sct" value="${t}" ${SC.type === t ? 'checked' : ''}> ${t}</label>`).join('')}
+      ${grid}
+      ${SC.err ? `<div class="err">${SC.err}</div>` : ''}
+    </div>
+    <div class="ft"><button data-act="close">취소</button><button data-act="apply" ${changed ? '' : 'disabled'}>적용</button></div>`;
+}
+$('#scd').addEventListener('change', e => { if (e.target.name === 'sct') { SC.type = e.target.value; SC.err = ''; renderSched(); } });
+$('#scd').addEventListener('click', e => {
+  const c = e.target.closest('[data-c]');
+  if (c) { const [d, h] = c.dataset.c.split('-').map(Number); SC.mx[d][h] = !SC.mx[d][h]; SC.err = ''; return renderSched(); }
+  const act = e.target.dataset.act; if (!act) return;
+  if (act === 'close') return closeSched();
+  if (act === 'apply') {
+    const sc = schedFrom(SC.type, SC.mx);
+    if (sc && sc.grid.every(r => !r.length)) { SC.err = '노출할 요일 · 시간을 1칸 이상 선택해주세요.'; return renderSched(); }
+    // 적용: 광고 일정은 아직 저장하지 않고, 게재 기간 관리 팝업에서 확인한 뒤 함께 저장
+    $('#dimSc').classList.add('hide');
+    return openModal(SC.a.id, null, { schedule: sc });
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && SC && !M) closeSched(); });
 
 renderAdList();
 renderList();
@@ -1440,7 +1519,7 @@ renderList();
   화면설계서
   <div class="ptl" role="tablist">
     <button data-pg="ad" role="tab">광고그룹 등록 · 광고 기간</button>
-    <button data-pg="adlist" role="tab">광고그룹 목록 · 광고 기간 수정</button>
+    <button data-pg="adlist" role="tab">광고그룹 목록 · 광고 기간 · 일정 수정</button>
     <button data-pg="list" role="tab">소재그룹 목록</button>
   </div>
   <button class="hbtn" id="histBtn" type="button" aria-haspopup="dialog">수정 이력</button>
@@ -1519,7 +1598,7 @@ renderList();
       <tr><th class="nm">광고그룹 명 ↑</th><th>광고그룹NO ↑</th><th>캠페인 명 ↑</th><th>상태 ↑</th><th>광고기간 ↑</th><th>광고일정 ↑</th></tr>
       <tr><td class="nm">전체 (라이브 3개 / 중지 0개)</td><td></td><td></td><td></td><td></td><td></td></tr>
       <tr><td class="nm lnk">데모_전체</td><td>20125</td><td class="lnk">캠페인명_데모</td><td class="st">제한됨<br>잔액 부족</td><td><span class="lnk">2026-04-22 11:00<br>~ 종료일 미설정</span> <span class="rel"><span class="bd" data-t="2-1"></span>✎</span></td><td class="lnk">전체</td></tr>
-      <tr><td class="nm lnk">데모_수동 설정</td><td>20131</td><td class="lnk">캠페인명_데모</td><td class="st run">운영 중</td><td><span class="lnk">2026-04-27 15:00<br>~ 2026-11-30 23:59</span> ✎</td><td class="lnk">수동 설정</td></tr>
+      <tr><td class="nm lnk">데모_수동 설정</td><td>20131</td><td class="lnk">캠페인명_데모</td><td class="st run">운영 중</td><td><span class="lnk">2026-04-27 15:00<br>~ 2026-11-30 23:59</span> ✎</td><td><span class="bd" data-t="2-2"></span><span class="lnk">수동 설정</span></td></tr>
       <tr><td class="nm lnk">데모_요일 설정</td><td>20140</td><td class="lnk">캠페인명_데모</td><td class="st run">운영 중</td><td><span class="lnk">2026-10-01 00:00<br>~ 2026-12-31 23:59</span> ✎</td><td class="lnk">평일</td></tr>
     </table>
   </div>
@@ -1562,6 +1641,16 @@ renderList();
     </div>
     <div class="gap"></div>
     <div class="row" style="justify-content:flex-end"><span class="btn pri">저장</span></div>
+  </div></div>
+
+  <div class="cap">화면 7. 광고 일정 팝업 (광고그룹 목록 &gt; ⚙ 메뉴 [광고 일정] 또는 광고일정 클릭)</div>
+  <div class="dim"><div class="apd rel" style="max-width:500px"><span class="bd" data-t="7" style="margin:10px 0 0 10px"></span>
+    <div class="hd">광고일정<span style="float:right">×</span></div>
+    <div class="cb" style="display:block">
+      <p class="lbl">설정</p>
+      <div class="rad">○ 전체</div><div class="rad">○ 평일</div><div class="rad">◉ 주말</div><div class="rad">○ 수동 설정</div>
+    </div>
+    <div class="ft rel"><span class="bd" data-t="7-1"></span><span>취소</span><span>적용</span></div>
   </div></div>
 </div>
 
@@ -1639,11 +1728,14 @@ const DESC = [
   { id: '1-4', tag: 'new', title: '광고 일정 변경 경고 얼럿', body: 'a. 광고그룹 수정에서 광고 일정을 바꿔 저장할 때 노출 (얼럿)\na-1. 수동 설정: 요일 및 시간대 수정 [완료] 시\na-2. 평일 · 주말: 선택을 바꾸고 광고그룹 저장 시\nb. 소재그룹별 겹침 검사 없음 (항상 같은 문구)\nc. 문구: "소재그룹 게재기간 설정에 따라 미소진이 발생할 수 있으니 주의하세요!"\nd. [확인] → 얼럿 닫고 저장 진행\nd-1. 노출되지 않게 된 소재그룹은 소재그룹 목록 상태 컬럼 ⚠ 문구로 확인 (4-5)' },
   { id: '2', tag: 'old', title: '광고그룹 목록', body: 'a. 캠페인 > 광고그룹 목록 화면\n기존 컬럼, 필터, 지표, 다운로드 동작은 유지' },
   { id: '2-1', tag: 'old', title: '광고 기간 수정 버튼(✎)', body: 'a. 광고기간 컬럼 우측 연필 아이콘\nb. 클릭 시 광고 기간 수정 팝업(3) 오픈' },
+  { id: '2-2', tag: 'chg', upd: '261202', title: '광고 일정 (광고일정 컬럼)', body: 'a. 광고일정 컬럼의 일정(전체 · 평일 · 주말 · 수동 설정) 클릭 시 광고 일정 팝업(7) 오픈@@261202\nb. ⚙ 메뉴 > [광고 일정]으로 열어도 같은 팝업 (기존)@@261202' },
   { id: '3', tag: 'old', title: '광고 기간 수정 팝업', body: 'a. 광고그룹 목록 광고기간 컬럼의 ✎ 클릭 시 노출되는 기존 팝업\nb. 시작일시: 날짜 선택 + 시간 선택\nㄴ 날짜 표기: 2026년 04월 27일\nㄴ 시간 표기: HH:00 (예: 15:00)\nc. 종료일시: "없음" 또는 날짜 + 시간 선택 중 하나\nc-1. "없음" 선택 시 종료 날짜 · 시간 선택 비활성\nd. 오른쪽 안내 문구: "종료일시를 지정하지 않으면 광고가 계속 게재됩니다."\ne. 하단 버튼: [취소] [저장]\ne-1. 취소: 저장하지 않고 닫기\ne-2. [저장]은 [다음]으로 변경 (3-3)' },
   { id: '3-1', tag: 'chg', title: '시작일시 / 종료일시 시간 선택', body: 'a. 시작 시간: HH:00 (00:00 ~ 23:00)\nb. 종료 시간: 선택한 시의 59분까지 (예: 23 선택 → 23:59)\nb-1. 시간 목록은 00 ~ 23만 제공\nb-2. 23:59 별도 선택지 없음\nc. 종료일시는 시작일시 이후여야 저장 가능' },
   { id: '3-2', tag: 'new', title: '소재그룹 기간 변경 안내 문구', body: 'a. 기존 안내 문구 하단에 노출\nb. 문구: "광고 기간 변경 시 게재 기간을 수정한 적 없는 소재그룹은 광고 기간을 따라 변경됩니다."\nc. 스타일: 빨간 글씨' },
   { id: '3-3', tag: 'chg', title: '다음', body: 'a. 기존 [저장] 버튼을 [다음]으로 변경\nb. 클릭 시: 저장 및 게재 기간 관리 팝업(3-4) 노출' },
   { id: '3-4', tag: 'new', upd: '261127', title: '게재 기간 관리 팝업 (광고 기간 수정에서 진입)', body: 'a. 화면 5와 같은 팝업 (소재그룹 목록 [게재 기간 관리]로 여는 팝업과 동일)@@261126\nb. 소재그룹 기간 설정 YN에 따라 게재 기간을 미리 채움@@261126\nb-1. 소재그룹 기간 설정 조건이 N인 경우 광고그룹 기간과 동일하게 변경됨\nb-2. 소재그룹 기간 설정 조건이 Y인 경우 변동 없음\nb-3. 소재그룹 명 오른쪽 "기간 설정" 토글 (ON = Y, OFF = N), 눌러서 변경 가능 (5-4 i)@@261127\nㄴ ON → OFF 시 해당 행 게재 기간을 새 광고 기간으로 되돌림@@261127\nㄴ 광고그룹 기간 수정으로 바뀐 행에 별도 안내 문구 없음@@261126\nc. 미소진 위험 행 표시는 화면 5와 동일 (5-6)@@261126\nc-1. 게재 기간이 새 광고 기간을 일부라도 벗어나는 행: 붉은 배경 + 경고 문구@@261126\nㄴ 예: 데모5 (04-27 시작, 새 광고 시작 05-01 전)@@261126\nc-2. 시간대 겹침 없는 행도 같은 배경 · 같은 문구 (예: 데모9)@@261126\nㄴ "⚠ 미소진 위험이 있는 소재그룹입니다. 게재 기간을 확인해주세요"\nd. 하단 버튼: [저장]\nd-1. [초기화](5-4) · 게재 기간을 바꾸면 그리드 · 행 경고 바로 표시(5-3)는 화면 5와 동일@@261126\nd-2. 저장 시 체크는 화면 5와 동일 (5-7)\ne. 저장 완료 토스트: "광고 기간과 소재그룹 게재 기간이 저장되었습니다."' },
+  { id: '7', tag: 'old', upd: '261202', title: '광고 일정 팝업', body: 'a. 광고그룹 목록 ⚙ 메뉴 > [광고 일정] 또는 광고일정 클릭(2-2) 시 노출되는 기존 팝업@@261202\nb. 설정: 전체 / 평일 / 주말 / 수동 설정 중 하나 선택@@261202\nb-1. 팝업 오픈 시 현재 광고 일정 선택@@261202\nb-2. 수동 설정 선택 시 요일 및 시간대 수정 영역 노출 (1-3과 같음)@@261202\nc. 하단 버튼: [취소] [적용]@@261202\nc-1. 선택을 바꾸지 않으면 [적용] 비활성 (기존)@@261202\nc-2. 취소 · × · Esc: 저장하지 않고 닫기@@261202' },
+  { id: '7-1', tag: 'chg', upd: '261202', title: '적용', body: 'a. [적용] 클릭 시 광고 일정은 바로 저장 하지 않고, 게재 기간 관리 팝업 [3-4] 노출@@261202\nㄴ 광고 기간 수정 [다음](3-3)과 같은 흐름@@261202' },
   { id: '4', tag: 'old', title: '소재그룹 목록', body: 'a. 캠페인 > 소재그룹 목록 화면\n기존 컬럼, 필터, 지표, 다운로드 동작은 유지' },
   { id: '4-1', tag: 'new', title: '게재 기간 관리 버튼', body: 'a. 광고그룹 미선택 상태에서 클릭 시\n: 얼럿 노출: "광고그룹을 선택해주세요"\na-1. 팝업 오픈 안됨\nb. 클릭 시 게재 기간 관리 팝업(5) 오픈\nb-1. 해당 광고그룹의 모든 소재그룹 노출\nㄴ 페이지네이션 없이 무한 스크롤\nb-2. 소재그룹 목록 화면에서 소재그룹을 별도로 선택하여 게재 기간을 수정할 수 없음' },
   { id: '4-2', tag: 'new', title: '게재 기간 컬럼', body: 'a. 위치: 상태 컬럼 우측에 열 삽입\nb. 표기: 1줄 "시작일시", 2줄 "~ 종료일시" 또는 "~ 종료일 미설정"\n광고그룹 목록 광고기간 컬럼과 같은 포맷\n(예: 2026-04-27 15:00 / ~ 2026-10-31 23:59)\nc. 정렬: 시작일시 기준 오름/내림차순\nd. 컬럼설정에서 노출·숨김 가능, 다운로드 파일에도 포함' },
@@ -1730,8 +1822,8 @@ document.querySelectorAll('#desc .item .num').forEach(n => {
   n.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goBadge(n.textContent); } };
 });
 
-// 탭: 화면 번호는 탭을 넘어 연속 (1 | 2·3 | 4·5·6)
-const PG = { 1: 'ad', 2: 'adlist', 3: 'adlist', 4: 'list', 5: 'list', 6: 'list' };
+// 탭: 화면 번호는 탭을 넘어 연속 (1 | 2·3 | 4·5·6), 화면 7(광고 일정 팝업)은 광고그룹 목록 탭
+const PG = { 1: 'ad', 2: 'adlist', 3: 'adlist', 4: 'list', 5: 'list', 6: 'list', 7: 'adlist' };
 function showPg(pg) {
   document.querySelectorAll('.ptabs button[data-pg]').forEach(b => { b.classList.toggle('on', b.dataset.pg === pg); b.setAttribute('aria-selected', b.dataset.pg === pg); });
   document.querySelectorAll('.pg').forEach(el => el.hidden = el.dataset.pg !== pg);
