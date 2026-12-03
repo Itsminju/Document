@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카피 그룹 AI 추천 고도화 기획안</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#fff; --line:#e4e7ec; --text:#1d2433; --sub:#667085;
+  --brand:#2563eb; --brand-bg:#eff4ff; --red:#d92d20; --red-bg:#fef3f2;
+  --orange:#dc6803; --orange-bg:#fffaeb; --green:#039855; --green-bg:#ecfdf3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;font-size:14px;line-height:1.6}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:32px;padding:0 24px;height:52px}
+.topbar h1{font-size:15px;margin:0;white-space:nowrap}
+.tabs{display:flex;height:100%}
+.tab{background:none;border:0;padding:0 18px;font:inherit;font-weight:600;color:var(--sub);cursor:pointer;
+  border-bottom:3px solid transparent}
+.tab.on{color:var(--brand);border-bottom-color:var(--brand)}
+.page{display:none;max-width:1040px;margin:0 auto;padding:24px 20px 64px}
+.page.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-bottom:16px}
+.card h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.no{background:var(--brand);color:#fff;font-size:12px;padding:1px 8px;border-radius:4px}
+.card p{margin:0 0 6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:#fafbfc}
+.kpi b{display:block;font-size:26px;color:var(--brand);line-height:1.2}
+.kpi span{color:var(--sub);font-size:13px}
+.sub{font-size:13px;margin:16px 0 8px}
+.sum{margin:0;padding-left:20px}
+.sum li{margin-bottom:6px}
+.sum ul{margin:4px 0 0;padding-left:18px}
+.code{margin:8px 0 4px;padding:10px 14px;background:#f2f4f7;border:1px solid var(--line);border-radius:6px;font:12px/1.7 Consolas,monospace;white-space:pre-wrap}
+.note{color:var(--sub);font-size:12px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f2f4f7;font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.col{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.col h3{margin:0 0 8px;font-size:13px}
+.col ul{margin:0;padding-left:18px}
+.col.chg{background:var(--brand-bg);border-color:#c7d7fe}
+.col.keep{background:#f9fafb}
+.btns{margin-top:12px;display:flex;gap:8px}
+.btn{border:1px solid var(--brand);color:var(--brand);background:#fff;border-radius:6px;padding:6px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--brand-bg)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin-bottom:14px}
+.step{flex:1 1 120px;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fafbfc;font-size:13px;min-width:120px}
+.step b{display:block;color:var(--brand);margin-bottom:2px}
+.step.fail{background:var(--red-bg);border-color:#fecdca}
+.arrow{align-self:center;color:var(--sub)}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:0 7px;border-radius:4px;margin-right:4px}
+.t-red{background:var(--red-bg);color:var(--red)} .t-or{background:var(--orange-bg);color:var(--orange)}
+.t-gr{background:var(--green-bg);color:var(--green)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two ul{margin:0;padding-left:0;list-style:none}
+.two li{padding:6px 0;border-bottom:1px dashed var(--line)}
+.two li:last-child{border:0}
+.ph{padding:80px 0;text-align:center;color:var(--sub);border:1px dashed var(--line);border-radius:10px;background:var(--card)}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.cols,.two{grid-template-columns:1fr}.topbar{gap:12px;padding:0 12px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>카피 그룹 AI 추천 고도화</h1>
+  <div class="tabs">
+    <button class="tab" data-tab="overview">개요</button>
+    <button class="tab" data-tab="demo">데모</button>
+    <button class="tab" data-tab="spec">화면설계서</button>
+  </div>
+</div>
+
+<!-- ============ 탭 1. 개요 ============ -->
+<div class="page" id="overview">
+
+  <div class="card">
+    <h2><span class="no">01</span>배경과 목적</h2>
+    <p>현재 소재그룹 &gt; 카피 그룹의 AI 카피 추천은 GPT 1회 호출 결과를 그대로 화면에 채움</p>
+    <p>칸별 글자 수 위반을 서버가 걸러내지 않아 화면의 빨간 테두리로만 드러나고, 입력 초과분은 알림 없이 잘려 사라짐</p>
+    <p>목적: 칸마다 글자 수 범위를 지킨 카피 후보 3개씩을 보여주고 사용자가 1개씩 고르게 하며, 광고주 핵심 키워드와 기존 카피를 근거로 활용</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">02</span>요약</h2>
+    <ul class="sum">
+      <li>카피 1~5번 칸마다 후보 3개씩(최대 15개)을 모두 화면에 보여주고, 사용자가 칸마다 1개를 선택해 입력함</li>
+      <li>최대 2회까지 추가로 재시도 가능
+        <ul>
+          <li>재시도 조건: 아래 입력값을 수정하지 않고 API만 다시 호출하는 경우</li>
+        </ul>
+        <pre class="code">회사명: {siteTitle}
+업종: {corpCategory}
+광고 목적: {adPurpose}
+광고 대상: {targetGender} / {targetAge}
+태그: {adHashTag}</pre>
+      </li>
+      <li>호출 1회당 카피 1개를 생성할 때보다 약 1.45배의 비용이 더 소모됨
+        <ul>
+          <li>단, 재시도를 여러 번 하는 것보다 후보 3개를 한 번에 받는 쪽이 더 저렴할 수 있음</li>
+        </ul>
+      </li>
+    </ul>
+    <h3 class="sub">비용 비교 (토큰 사용량 기준 추정)</h3>
+    <table>
+      <tr><th style="width:150px">항목</th><th>현행</th><th>고도화 · 후보 1개</th><th>고도화 · 후보 3개</th></tr>
+      <tr><td>입력 토큰</td><td>약 450</td><td>약 1,800</td><td>약 1,900</td></tr>
+      <tr><td>출력 토큰</td><td>약 100</td><td>약 100</td><td>약 320</td></tr>
+      <tr><td>호출 1회 비용</td><td>약 0.18원</td><td>약 0.46원</td><td>약 0.67원</td></tr>
+      <tr><td>1,000회당</td><td>약 180원</td><td>약 460원</td><td>약 670원</td></tr>
+      <tr><td>현행 대비</td><td>기준</td><td>약 2.6배</td><td>약 3.7배</td></tr>
+      <tr><td>재시도 포함 평균 (호출당)</td><td>약 0.18원 (재시도 없음)</td><td>약 0.83원 (평균 1.8회 호출)</td><td>약 0.77원 (평균 1.15회 호출)</td></tr>
+    </table>
+    <div class="note">※ 실측이 아니라 토큰 사용량을 기준으로 추정한 값임. 추정 근거: gpt-4o-mini 가격(입력 $0.15 / 출력 $0.60, 100만 토큰당, 기억에 의존한 값으로 미확인), 환율 $1 = 1,400원, 토큰 수는 프롬프트 글자 수로 어림(토크나이저로 세지 않음). 재시도 포함 평균은 첫 호출에 5칸이 모두 통과하는 비율을 후보 1개 40%, 후보 3개 90%로 가정한 값. 현행 프롬프트는 약 500자, 고도화 프롬프트는 약 2,000자로 길어져 현행 대비 비용이 늘어나는 폭이 큼. 정확한 값은 GPT 사용량 기록 도입 후 확인</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">03</span>변경 범위</h2>
+    <div class="cols">
+      <div class="col chg">
+        <h3>바뀌는 것</h3>
+        <ul>
+          <li>프롬프트: 칸마다 서로 다른 표현의 후보 3개 요청</li>
+          <li>화면: 칸마다 후보 3개를 모두 노출, 사용자가 1개 선택</li>
+          <li>서버 글자 수 검사: 범위·금지 문자·질문형·같은 단어 반복</li>
+          <li>통과 후보가 없는 칸만 최대 2회 재시도, 계속 없으면 추천 없는 칸</li>
+          <li>카피 그룹 저장 시 서버 재검사</li>
+          <li>태그에 광고주센터 핵심 키워드 미리 입력</li>
+          <li>광고주 기존 카피 입력란 신규</li>
+          <li>글자 수 초과 시 자르지 않고 빨간 테두리 + 알림</li>
+          <li>temperature 0.7 명시, 재시도 시 소폭 상향</li>
+          <li>카피 그룹 생성을 모비온 v4 신규 화면으로 이전</li>
+          <li>GPT 사용량(토큰) 기록</li>
+        </ul>
+      </div>
+      <div class="col keep">
+        <h3>그대로인 것</h3>
+        <ul>
+          <li>카피 칸 5개 구조와 칸별 글자 수 범위</li>
+          <li>태그 최대 10개</li>
+          <li>AI 추천 결과 클릭 시 칸에 입력되는 방식</li>
+          <li>랜딩 URL 크롤링 안 함</li>
+          <li>모비티브의 카피 목록·수정</li>
+          <li>기존 에디터(mobon-v4)의 모비티브 iframe 사용 방식</li>
+          <li>모비온 v4 Laravel 서버 (변경 없음)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="btns">
+      <button class="btn" data-go="demo">데모 보기</button>
+      <button class="btn" data-go="spec">화면설계서 보기</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">04</span>용어 정의</h2>
+    <table>
+      <tr><th style="width:150px">용어</th><th>정의</th><th style="width:34%">계산식·범위</th></tr>
+      <tr><td>카피 칸</td><td>카피 그룹의 1~5번 입력칸. 칸마다 쓰이는 배너 크기가 다름</td>
+        <td>1번 3~7자 / 2번 8~13자 / 3번 15~25자 / 4번 20~40자 / 5번 20~40자</td></tr>
+      <tr><td>글자 수</td><td>띄어쓰기를 포함한 글자 개수. 서버와 화면이 같은 기준으로 계산</td><td>글자 수 = 공백 포함 문자 수</td></tr>
+      <tr><td>후보</td><td>AI가 한 칸에 대해 써 준 카피 안. 칸마다 3개를 요청하고, 화면에 모두 보여준 뒤 사용자가 1개 선택</td><td>칸 5개 × 후보 3개 = 최대 15개 노출</td></tr>
+      <tr><td>통과 후보</td><td>서버 검사를 모두 통과한 후보. 화면에는 통과 후보만 노출</td>
+        <td>범위 안 + 금지 문자 없음 + 질문형 아님 + 같은 단어 3번 미만</td></tr>
+      <tr><td>재시도</td><td>통과 후보가 없는 칸만 다시 요청하는 것</td><td>칸마다 최대 2회</td></tr>
+      <tr><td>추천 없는 칸</td><td>재시도 후에도 통과 후보가 0개여서 후보를 보여주지 못한 칸</td><td>화면에서 직접 입력 필요</td></tr>
+      <tr><td>핵심 키워드</td><td>광고주센터 &gt; 광고 설정 &gt; 키워드 설정에 등록된 키워드. 태그에 미리 입력</td><td>광고주당 최대 5개</td></tr>
+      <tr><td>광고주 기존 카피</td><td>광고주가 이미 쓰고 있는 카피. 말투·표현의 참고용 입력</td><td>입력은 선택 사항</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">05</span>핵심 로직 / 분류 구조</h2>
+    <div class="flow">
+      <div class="step"><b>① 입력</b>태그, 업종, 광고 대상, 기존 카피</div><span class="arrow">▶</span>
+      <div class="step"><b>② AI 호출</b>칸마다 후보 3개 요청</div><span class="arrow">▶</span>
+      <div class="step"><b>③ 서버 검사</b>글자 수 등 4가지 검사</div><span class="arrow">▶</span>
+      <div class="step"><b>④ 후보 노출</b>칸마다 통과 후보를 모두 표시 (최대 3개)</div><span class="arrow">▶</span>
+      <div class="step"><b>⑤ 사용자 선택</b>칸마다 후보 1개를 클릭해 입력</div>
+    </div>
+    <div class="flow">
+      <div class="step fail"><b>③ 통과 후보 0개인 칸</b>검사에서 모두 탈락</div><span class="arrow">▶</span>
+      <div class="step fail"><b>재시도</b>그 칸만 최대 2회</div><span class="arrow">▶</span>
+      <div class="step fail"><b>그래도 0개</b>추천 없는 칸으로 표시</div><span class="arrow">▶</span>
+      <div class="step"><b>저장 시</b>서버가 글자 수 재검사</div>
+    </div>
+    <table>
+      <tr><th style="width:170px">서버 검사 항목</th><th>기준</th><th style="width:120px">요구사항</th></tr>
+      <tr><td>글자 수 범위</td><td>칸별 범위 안 (띄어쓰기 포함)</td><td>R4, R5</td></tr>
+      <tr><td>금지 문자</td><td>작은따옴표, 큰따옴표, 여는 괄호, 닫는 괄호 사용 불가</td><td>R6</td></tr>
+      <tr><td>질문형 금지</td><td>물음표로 끝나는 문장 불가</td><td>R1</td></tr>
+      <tr><td>같은 단어 반복</td><td>한 카피 안에서 같은 단어 3번 이상 불가</td><td>R7</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">06</span>눈에 띄는 점</h2>
+    <table>
+      <tr><th style="width:200px">항목</th><th style="width:150px">수치</th><th>메모</th></tr>
+      <tr><td>1번 칸 품질</td><td>3~7자</td><td>가장 짧은 칸. 테스트(2026-12-03)에서 대상과 혜택을 함께 담기 어려워 상대적으로 약함. 프롬프트에 단독으로 뜻이 통하게 쓰라는 규칙 보강</td></tr>
+      <tr><td>후보 3개의 비용</td><td>호출 1회당 약 1.45배</td><td>재시도 포함 시 후보 1개 방식과 비슷(약 0.8원 / 호출). 통과율 가정에 따라 달라짐 (추정)</td></tr>
+      <tr><td>현재 서버 검사</td><td>없음</td><td>글자 수 위반이 서버에서 걸러지지 않고 화면 빨간 테두리로만 확인됨</td></tr>
+      <tr><td>일반 송출의 카피 사용</td><td>확인 불가</td><td>1~5번 칸 사용 방식이 프레임별 설정(DB)이라 저장소 코드만으로 확인 불가</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">07</span>결정 사항과 남은 일</h2>
+    <div class="two">
+      <div>
+        <h3 style="font-size:13px;margin:0 0 6px"><span class="tag t-gr">확정</span>결정 사항</h3>
+        <ul>
+          <li>방식: 모비티브 프롬프트·서버 변경 (외부 AI 서버 연동 제외)</li>
+          <li>칸마다 후보 3개를 모두 화면에 보여주고 사용자가 1개 선택</li>
+          <li>통과 후보가 없는 칸만 최대 2회 재시도, 그래도 없으면 추천 없는 칸</li>
+          <li>글자 수 초과 시 글자를 자르지 않고 빨간 테두리 + 알림 함께 표시</li>
+          <li>대상 화면: 모비온 v4 신규 화면(adver-v4-frontend)만, Laravel 변경 없음</li>
+          <li>모비티브에서 카피 등록은 막고 목록·수정은 유지</li>
+          <li>태그에 핵심 키워드 미리 입력, 광고주 기존 카피 입력란 추가</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:13px;margin:0 0 6px"><span class="tag t-or">남음</span>남은 일</h3>
+        <ul>
+          <li>모비티브가 핵심 키워드를 가져오는 방법 확인 (현재 모비티브는 해당 API 미호출)</li>
+          <li>신규 화면에서 생성 후 모비티브 iframe 이어 쓰기 여부 확인</li>
+          <li>통과 후보가 1~2개뿐인 칸 처리: 있는 만큼만 보여줄지, 3개가 될 때까지 재시도할지 결정</li>
+          <li>temperature 값(기본 0.7, 재시도 상향 폭) 테스트 후 확정</li>
+          <li>범위 밖 칸이 남은 상태에서 저장 버튼이 막히는지 확인</li>
+          <li>질문형 판정 기준 확정 (물음표 + 일부 어미, 오탐 방지)</li>
+          <li>GPT 사용량 기록 도입 후 실제 비용 확인</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 탭 2, 3 (작성 예정) ============ -->
+<div class="page" id="demo"><div class="ph">데모 탭은 아직 작성 전임 (개요 확정 후 작성)</div></div>
+<div class="page" id="spec"><div class="ph">화면설계서 탭은 아직 작성 전임 (개요 확정 후 작성)</div></div>
+
+<script>
+const KEY = "copyPlanLastTab";
+function show(id){
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === id));
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === id));
+  try { localStorage.setItem(KEY, id); } catch(e) {}
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => show(t.dataset.tab));
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
+let last = "overview";
+try { last = localStorage.getItem(KEY) || "overview"; } catch(e) {}
+if (!document.getElementById(last)) last = "overview";
+show(last);
+</script>
+</body>
+</html>
