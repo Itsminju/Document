@@ -125,9 +125,8 @@ th{background:#f2f4f7;font-weight:600}
       <tr><td>호출 1회 비용</td><td>약 0.18원</td><td>약 0.46원</td><td>약 0.67원</td></tr>
       <tr><td>1,000회당</td><td>약 180원</td><td>약 460원</td><td>약 670원</td></tr>
       <tr><td>현행 대비</td><td>기준</td><td>약 2.6배</td><td>약 3.7배</td></tr>
-      <tr><td>재시도 포함 평균 (호출당)</td><td>약 0.18원 (재시도 없음)</td><td>약 0.83원 (평균 1.8회 호출)</td><td>약 0.77원 (평균 1.15회 호출)</td></tr>
     </table>
-    <div class="note">※ 실측이 아니라 토큰 사용량을 기준으로 추정한 값임. 추정 근거: gpt-4o-mini 가격(입력 $0.15 / 출력 $0.60, 100만 토큰당, 기억에 의존한 값으로 미확인), 환율 $1 = 1,400원, 토큰 수는 프롬프트 글자 수로 어림(토크나이저로 세지 않음). 재시도 포함 평균은 첫 호출에 5칸이 모두 통과하는 비율을 후보 1개 40%, 후보 3개 90%로 가정한 값. 현행 프롬프트는 약 500자, 고도화 프롬프트는 약 2,000자로 길어져 현행 대비 비용이 늘어나는 폭이 큼. 정확한 값은 GPT 사용량 기록 도입 후 확인</div>
+    <div class="note">※ 실측이 아니라 토큰 사용량을 기준으로 추정한 값임. 추정 근거: gpt-4o-mini 가격(입력 $0.15 / 출력 $0.60, 100만 토큰당, 기억에 의존한 값으로 미확인), 환율 $1 = 1,400원, 토큰 수는 프롬프트 글자 수로 어림(토크나이저로 세지 않음). 현행 프롬프트는 약 500자, 고도화 프롬프트는 약 2,000자로 길어져 현행 대비 비용이 늘어나는 폭이 큼. 정확한 값은 OpenAI 사용량 화면의 실제 비용으로 확인해 갱신함</div>
   </div>
 
   <div class="card">
@@ -136,17 +135,32 @@ th{background:#f2f4f7;font-weight:600}
       <div class="col chg">
         <h3>바뀌는 것</h3>
         <ul>
-          <li>프롬프트: 칸마다 서로 다른 표현의 후보 3개 요청</li>
-          <li>화면: 칸마다 후보 3개를 모두 노출, 사용자가 1개 선택</li>
-          <li>서버 글자 수 검사: 범위·금지 문자·질문형·같은 단어 반복</li>
-          <li>통과 후보가 없는 칸만 최대 2회 재시도, 계속 없으면 추천 없는 칸</li>
-          <li>카피 그룹 저장 시 서버 재검사</li>
-          <li>태그에 광고주센터 핵심 키워드 미리 입력</li>
-          <li>광고주 기존 카피 입력란 신규</li>
-          <li>글자 수 초과 시 자르지 않고 빨간 테두리 + 알림</li>
-          <li>temperature 0.7 명시, 재시도 시 소폭 상향</li>
-          <li>카피 그룹 생성을 모비온 v4 신규 화면으로 이전</li>
-          <li>GPT 사용량(토큰) 기록</li>
+          <li>이번 변경 범위는 아래 4가지임</li>
+          <li>① AI 생성에 사용하는 프롬프트 변경
+            <ul>
+              <li>칸마다 서로 다른 표현의 후보 3개 요청</li>
+              <li>글자 수 범위·금지 문자·질문형 금지 규칙을 프롬프트에 명시</li>
+            </ul>
+          </li>
+          <li>② 카피 추가 화면 UI 변경
+            <ul>
+              <li>칸마다 후보 3개를 모두 노출, 사용자가 라디오 버튼으로 1개 선택</li>
+              <li>글자 수가 범위를 벗어난 후보도 그대로 노출하고 글자 수를 빨간색으로 표시 (선택 가능, 사람이 고쳐 씀)</li>
+              <li>AI 자동 재시도는 하지 않음</li>
+              <li>글자 수 초과 시 입력칸 테두리 붉은색 + 입력칸 하단 문구 (현행은 작성 불가)</li>
+              <li>카피 그룹 저장 시 범위 밖 칸이 있으면 저장 불가 안내</li>
+              <li>태그에 광고주센터 핵심 키워드 미리 입력 (광고주 광고 설정 &gt; 키워드 설정 &gt; 핵심 키워드)</li>
+              <li>광고주 기존 카피 입력란 신규</li>
+            </ul>
+          </li>
+          <li>③ 서버 변경
+            <ul>
+              <li>서버 글자 수 검수: 후보의 글자 수가 칸 범위 안인지만 확인해 화면에 표시 (제외·재요청 없음)</li>
+              <li>카피 그룹 저장 시 글자 수 범위 유효성 검사 (금지 문자·질문형·같은 단어 반복은 서버에서 검사하지 않음)</li>
+              <li>temperature 0.7 명시</li>
+            </ul>
+          </li>
+          <li>④ GPT 비용 추적: OpenAI 사용량 화면에서 월별 비용 확인 (코드 변경 없음)</li>
         </ul>
       </div>
       <div class="col keep">
@@ -156,7 +170,7 @@ th{background:#f2f4f7;font-weight:600}
           <li>태그 최대 10개</li>
           <li>AI 추천 결과 클릭 시 칸에 입력되는 방식</li>
           <li>랜딩 URL 크롤링 안 함</li>
-          <li>모비티브의 카피 목록·수정</li>
+          <li>모비티브 연동 방식 (모비티브의 통계·카피 등록·목록·수정 등 그 밖의 기능 포함, 카피 등록도 막지 않음)</li>
           <li>기존 에디터(mobon-v4)의 모비티브 iframe 사용 방식</li>
           <li>모비온 v4 Laravel 서버 (변경 없음)</li>
         </ul>
@@ -176,18 +190,16 @@ th{background:#f2f4f7;font-weight:600}
         <td>1번 3~7자 / 2번 8~13자 / 3번 15~25자 / 4번 20~40자 / 5번 20~40자</td></tr>
       <tr><td>글자 수</td><td>띄어쓰기를 포함한 글자 개수. 서버와 화면이 같은 기준으로 계산</td><td>글자 수 = 공백 포함 문자 수</td></tr>
       <tr><td>후보</td><td>AI가 한 칸에 대해 써 준 카피 안. 칸마다 3개를 요청하고, 화면에 모두 보여준 뒤 사용자가 1개 선택</td><td>칸 5개 × 후보 3개 = 최대 15개 노출</td></tr>
-      <tr><td>통과 후보</td><td>서버 검사를 모두 통과한 후보. 화면에는 통과 후보만 노출</td>
-        <td>범위 안 + 금지 문자 없음 + 질문형 아님 + 같은 단어 3번 미만</td></tr>
-      <tr><td>재시도</td><td>통과 후보가 없는 칸만 다시 요청하는 것</td><td>칸마다 최대 2회</td></tr>
-      <tr><td>추천 없는 칸</td><td>재시도 후에도 통과 후보가 0개여서 후보를 보여주지 못한 칸</td><td>화면에서 직접 입력 필요</td></tr>
-      <tr><td>핵심 키워드</td><td>광고주센터 &gt; 광고 설정 &gt; 키워드 설정에 등록된 키워드. 태그에 미리 입력</td><td>광고주당 최대 5개</td></tr>
-      <tr><td>광고주 기존 카피</td><td>광고주가 이미 쓰고 있는 카피. 말투·표현의 참고용 입력</td><td>입력은 선택 사항</td></tr>
+      <tr><td>서버 글자 수 검수</td><td>서버가 후보의 글자 수가 칸 범위 안인지만 확인해 화면 표시에 쓰는 것. 범위 밖 후보도 제외·재요청하지 않고 그대로 노출</td>
+        <td>글자 수 범위는 카피 칸 기준 (위 표)</td></tr>
+      <tr><td>핵심 키워드</td><td>광고주센터 &gt; 광고주 광고 설정 &gt; 키워드 설정 &gt; 핵심 키워드에 등록된 키워드. 태그에 미리 입력 (모비티브에서는 가져오지 않음)</td><td>광고주당 최대 5개</td></tr>
+      <tr><td>광고주 기존 카피</td><td>광고주가 이미 쓰고 있는 카피. 말투·표현의 참고용 입력</td><td>입력은 선택 사항, 최대 50자</td></tr>
     </table>
   </div>
 
   <div class="card">
     <h2><span class="no">05</span>핵심 로직 / 분류 구조</h2>
-    <svg class="flowchart" viewBox="0 0 1072 385" role="img" aria-label="AI 카피 추천 흐름도">
+    <svg class="flowchart" viewBox="0 0 1072 270" role="img" aria-label="AI 카피 추천 흐름도">
       <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#667085"/></marker></defs>
       <rect x="10" y="75" width="70" height="30" rx="15" class="fe"/>
       <text x="45" y="95" text-anchor="middle" class="ft fw">시작</text>
@@ -196,62 +208,105 @@ th{background:#f2f4f7;font-weight:600}
       <text x="171" y="86" text-anchor="middle" class="ft ">AI 호출</text>
       <text x="171" y="102" text-anchor="middle" class="ft fs">칸마다 후보 3개 요청</text>
       <path d="M236 90 H262" class="fa" marker-end="url(#ah)"/>
-      <rect x="262" y="65" width="110" height="50" rx="4" class="fp"/>
-      <text x="317" y="86" text-anchor="middle" class="ft ">서버 검사</text>
-      <text x="317" y="102" text-anchor="middle" class="ft fs">글자 수 등 4가지</text>
-      <path d="M372 90 H398" class="fa" marker-end="url(#ah)"/>
-      <polygon points="463,48 528,90 463,132 398,90" class="fd"/>
-      <text x="463" y="87" text-anchor="middle" class="ft ">통과 후보</text>
-      <text x="463" y="103" text-anchor="middle" class="ft ">있는가? (칸별)</text>
-      <path d="M528 90 H554" class="fa" marker-end="url(#ah)"/>
-      <text x="541" y="82" text-anchor="middle" class="fl">예</text>
-      <rect x="554" y="65" width="110" height="50" rx="4" class="fp"/>
-      <text x="609" y="86" text-anchor="middle" class="ft ">후보 노출</text>
-      <text x="609" y="102" text-anchor="middle" class="ft fs">칸마다 최대 3개 표시</text>
-      <path d="M664 90 H690" class="fa" marker-end="url(#ah)"/>
-      <rect x="690" y="65" width="120" height="50" rx="4" class="fp"/>
-      <text x="750" y="86" text-anchor="middle" class="ft ">사용자 선택·입력</text>
-      <text x="750" y="102" text-anchor="middle" class="ft fs">후보 클릭·직접 입력</text>
-      <path d="M810 90 H836" class="fa" marker-end="url(#ah)"/>
-      <polygon points="901,48 966,90 901,132 836,90" class="fd"/>
-      <text x="901" y="87" text-anchor="middle" class="ft ">저장 시 재검사</text>
-      <text x="901" y="103" text-anchor="middle" class="ft ">통과?</text>
-      <path d="M966 90 H992" class="fa" marker-end="url(#ah)"/>
-      <text x="979" y="82" text-anchor="middle" class="fl">예</text>
-      <rect x="992" y="75" width="70" height="30" rx="15" class="fe"/>
-      <text x="1027" y="95" text-anchor="middle" class="ft fw">종료</text>
-      <path d="M463 132 V188" class="fa" marker-end="url(#ah)"/>
-      <text x="471" y="162" text-anchor="start" class="fl">아니오</text>
-      <polygon points="463,188 528,230 463,272 398,230" class="fd"/>
-      <text x="463" y="227" text-anchor="middle" class="ft ">재시도</text>
-      <text x="463" y="243" text-anchor="middle" class="ft ">2회 미만?</text>
-      <path d="M398 230 H372" class="fa" marker-end="url(#ah)"/>
-      <text x="385" y="222" text-anchor="middle" class="fl">예</text>
-      <rect x="262" y="205" width="110" height="50" rx="4" class="fp"/>
-      <text x="317" y="226" text-anchor="middle" class="ft ">AI 재호출</text>
-      <text x="317" y="242" text-anchor="middle" class="ft fs">그 칸만 다시 요청</text>
-      <path d="M317 205 V115" class="fa" marker-end="url(#ah)"/>
-      <path d="M463 272 V320" class="fa" marker-end="url(#ah)"/>
-      <text x="471" y="296" text-anchor="start" class="fl">아니오</text>
-      <rect x="408" y="320" width="110" height="50" rx="4" class="fp"/>
-      <text x="463" y="341" text-anchor="middle" class="ft ">추천 없는 칸</text>
-      <text x="463" y="357" text-anchor="middle" class="ft fs">그 칸은 직접 입력</text>
-      <path d="M518 345 H750" class="fa"/>
-      <path d="M750 345 V115" class="fa" marker-end="url(#ah)"/>
-      <path d="M901 132 V205" class="fa" marker-end="url(#ah)"/>
-      <text x="909" y="162" text-anchor="start" class="fl">아니오</text>
-      <rect x="841" y="205" width="120" height="50" rx="4" class="fp"/>
-      <text x="901" y="226" text-anchor="middle" class="ft ">알림 표시</text>
-      <text x="901" y="242" text-anchor="middle" class="ft fs">범위 밖 칸 수정 요청</text>
-      <path d="M841 230 H750" class="fa"/>
+      <rect x="262" y="65" width="120" height="50" rx="4" class="fp"/>
+      <text x="322" y="86" text-anchor="middle" class="ft ">서버 검수</text>
+      <text x="322" y="102" text-anchor="middle" class="ft fs">글자 수만 확인</text>
+      <path d="M382 90 H408" class="fa" marker-end="url(#ah)"/>
+      <rect x="408" y="65" width="140" height="50" rx="4" class="fp"/>
+      <text x="478" y="86" text-anchor="middle" class="ft ">후보 노출</text>
+      <text x="478" y="102" text-anchor="middle" class="ft fs">3개 모두 노출</text>
+      <path d="M548 90 H574" class="fa" marker-end="url(#ah)"/>
+      <rect x="574" y="65" width="140" height="50" rx="4" class="fp"/>
+      <text x="644" y="86" text-anchor="middle" class="ft ">사용자 선택·수정</text>
+      <text x="644" y="102" text-anchor="middle" class="ft fs">후보 클릭·직접 입력</text>
+      <path d="M714 90 H740" class="fa" marker-end="url(#ah)"/>
+      <polygon points="805,48 870,90 805,132 740,90" class="fd"/>
+      <text x="805" y="87" text-anchor="middle" class="ft ">저장 시 글자 수</text>
+      <text x="805" y="103" text-anchor="middle" class="ft ">통과?</text>
+      <path d="M870 90 H896" class="fa" marker-end="url(#ah)"/>
+      <text x="883" y="82" text-anchor="middle" class="fl">예</text>
+      <rect x="896" y="75" width="70" height="30" rx="15" class="fe"/>
+      <text x="931" y="95" text-anchor="middle" class="ft fw">종료</text>
+      <path d="M805 132 V205" class="fa" marker-end="url(#ah)"/>
+      <text x="813" y="162" text-anchor="start" class="fl">아니오</text>
+      <rect x="745" y="205" width="120" height="50" rx="4" class="fp"/>
+      <text x="805" y="226" text-anchor="middle" class="ft ">알림 표시</text>
+      <text x="805" y="242" text-anchor="middle" class="ft fs">범위 밖 칸 수정 요청</text>
+      <path d="M745 230 H644 V115" class="fa" marker-end="url(#ah)"/>
     </svg>
     <table>
-      <tr><th style="width:170px">서버 검사 항목</th><th>기준</th><th style="width:120px">요구사항</th></tr>
-      <tr><td>글자 수 범위</td><td>칸별 범위 안 (띄어쓰기 포함)</td><td>R4, R5</td></tr>
-      <tr><td>금지 문자</td><td>작은따옴표, 큰따옴표, 여는 괄호, 닫는 괄호 사용 불가</td><td>R6</td></tr>
-      <tr><td>질문형 금지</td><td>물음표로 끝나는 문장 불가</td><td>R1</td></tr>
-      <tr><td>같은 단어 반복</td><td>한 카피 안에서 같은 단어 3번 이상 불가</td><td>R7</td></tr>
+      <tr><th style="width:170px">서버 검수 항목</th><th>기준</th><th style="width:120px">요구사항</th></tr>
+      <tr><td>글자 수 범위</td><td>칸별 범위 안 (띄어쓰기 포함). 범위 밖이어도 후보는 제외하지 않고 표시만 함</td><td>R4, R5</td></tr>
     </table>
+    <div class="note">※ 금지 문자·질문형·같은 단어 반복은 서버에서 검사하지 않고 프롬프트 지시로만 요청함 (저장 시에도 보지 않음)</div>
+    <h3 class="sub">변경된 프롬프트</h3>
+    <ul class="sum">
+      <li>수정 위치: 모비티브 ItemController.aiRecommend의 프롬프트 문자열 (모델 gpt-4o-mini, 시스템 메시지는 변경 없음)</li>
+      <li>현행 대비 바뀌는 점
+        <ul>
+          <li>응답: 카피 5개 1세트 → 칸마다 후보 3개 (칸별 글자 수 필드 포함)</li>
+          <li>칸별 역할과 예시 추가 (1번은 회사명·상품명만 쓰지 않도록 제한)</li>
+          <li>질문형·금지 문자·같은 단어 3번 이상·근거 없는 주장·가격 및 할인율 금지 규칙 추가</li>
+          <li>입력에 광고주 기존 카피({oldCopy}) 항목 추가, 말투·표현 참고용으로만 쓰도록 지시 (모비티브 aiRecommend 요청 파라미터 추가 필요)</li>
+          <li>빈 입력값은 없음으로 전달 (현행은 null 글자가 들어감)</li>
+          <li>JSON 예시의 따옴표 앞 역슬래시 제거, JSON 출력과 부딪히는 순번 리스트 지시 제거</li>
+        </ul>
+      </li>
+    </ul>
+    <details style="margin-top:8px">
+      <summary style="cursor:pointer;font-weight:600;color:var(--brand)">프롬프트 전문 보기 (사용자 메시지)</summary>
+<pre class="code">역할
+당신은 배너 광고 카피라이터입니다. 아래 광고주 정보로 배너 광고 카피 5개를 만듭니다.
+5개는 서로 다른 크기의 배너에 하나씩 따로 쓰입니다.
+
+입력
+ 회사명: {siteTitle}
+ 업종: {corpCategory}
+ 광고 목적: {adPurpose}
+ 광고 대상: {targetGender} / {targetAge}
+ 태그: {adHashTag}
+ 광고주 기존 카피: {oldCopy}
+ ※ 태그가 있으면 태그를 가장 중요한 재료로 쓰세요.
+ ※ 기존 카피가 있으면 말투·표현·강조점의 참고로만 쓰세요. 그대로 베끼거나 일부만 바꿔 쓰지 마세요.
+ ※ 광고 목적과 대상은 문구의 방향을 정하는 데만 쓰고, 문구에 직접 쓰지 마세요.
+ ※ 입력에 없는 상품명·수치·조건은 지어내지 마세요.
+   업종으로 알 수 있는 일반적인 장점까지만 씁니다.
+
+칸별 규칙 — 글자 수는 띄어쓰기를 포함해 셉니다. 한글·영문·숫자·기호 모두 1자.
+ 1번  3~7자    상품의 핵심 혜택이나 특징을 짧게. 회사명·상품명만 쓰지 마세요.
+               예) 설탕 0g (5자) / 고소함 가득 (6자)
+               X) 약콩 두유 → 상품명을 그대로 씀
+ 2번  8~13자   핵심 혜택 한 구절.
+               예) 설탕 없이 고소하게 (10자)
+ 3번  15~25자  상품을 한 줄로 소개.
+               예) 국산 약콩으로 만든 무설탕 두유 (17자)
+ 4번  20~40자  3번·5번과 다른 각도(용도·대상·상황)의 문장.
+               예) 아침 대용으로 마시기 좋은 고소한 약콩 두유 (25자)
+ 5번  20~40자  이 광고를 대표하는 문장.
+               예) 국산 약콩만 넣고 설탕 없이 만든 고소한 두유 (25자)
+ ★ 출력 전에 하나씩 글자를 세세요. 범위를 벗어나면 다시 쓰세요.
+ ★ 각 칸이 혼자 보여도 무슨 광고인지 알 수 있어야 합니다.
+   앞 칸을 이어 받는 말을 쓰지 마세요.
+ ★ 예시는 형식 참고용입니다. 그대로 쓰지 말고 이 광고주에 맞게 새로 쓰세요.
+
+문장 형태
+- 질문형 금지. 물음표를 쓰지 말고 "~까요", "~나요", "~세요?" 같은 질문 어미도 쓰지 마세요.
+- 명사로 끝내거나 평서형으로 끝내세요. 친근하고 쉬운 말로 쓰세요.
+
+금지
+- 작은따옴표, 큰따옴표, 괄호
+- 한 카피 안에서 같은 단어를 3번 이상
+- 같은 업종 다른 광고주에게도 그대로 붙는 빈말 (예: 믿을 수 있는 좋은 품질)
+- 1위·수상·판매량 같은 근거 없는 주장
+- 가격과 할인율
+- HTML 태그, 마크다운, 번호, 설명
+
+출력 형식
+JSON 하나만 반환합니다. 칸마다 서로 다른 표현으로 후보 3개를 씁니다.
+후보마다 글자 수를 정확히 세어 "글자 수" 필드에 적으세요. 칸의 범위를 벗어난 후보는 적지 말고 다시 쓰세요.
+{"c1": [{"text": "", "len": 0}, {"text": "", "len": 0}, {"text": "", "len": 0}], "c2": [...3개], "c3": [...3개], "c4": [...3개], "c5": [...3개]}</pre>
+    </details>
+    <div class="note">※ 위 전문은 개발 요청서의 프롬프트 기준이며, 문구는 테스트를 거쳐 조정될 수 있음. 기존 카피 항목 문구는 초안이며 테스트로 조정. 광고 목적·성별·연령대는 현행처럼 문구에 직접 쓰지 않고 방향용으로만 사용</div>
   </div>
 
   <div class="card">
@@ -259,8 +314,8 @@ th{background:#f2f4f7;font-weight:600}
     <table>
       <tr><th style="width:200px">항목</th><th style="width:150px">수치</th><th>메모</th></tr>
       <tr><td>1번 칸 품질</td><td>3~7자</td><td>가장 짧은 칸. 테스트(2026-12-03)에서 대상과 혜택을 함께 담기 어려워 상대적으로 약함. 프롬프트에 단독으로 뜻이 통하게 쓰라는 규칙 보강</td></tr>
-      <tr><td>후보 3개의 비용</td><td>호출 1회당 약 1.45배</td><td>재시도 포함 시 후보 1개 방식과 비슷(약 0.8원 / 호출). 통과율 가정에 따라 달라짐 (추정)</td></tr>
-      <tr><td>현재 서버 검사</td><td>없음</td><td>글자 수 위반이 서버에서 걸러지지 않고 화면 빨간 테두리로만 확인됨</td></tr>
+      <tr><td>후보 3개의 비용</td><td>호출 1회당 약 1.45배</td><td>자동 재시도가 없어 호출 1회로 끝나므로 호출당 약 0.67원 (추정)</td></tr>
+      <tr><td>현재 서버 검사</td><td>없음</td><td>글자 수 위반이 서버에서 걸러지지 않고 화면 빨간 테두리로만 확인됨. 이번에 서버 글자 수 검수(표시용)와 저장 시 글자 수 유효성 검사를 추가하고 temperature 0.7을 명시함</td></tr>
       <tr><td>일반 송출의 카피 사용</td><td>확인 불가</td><td>1~5번 칸 사용 방식이 프레임별 설정(DB)이라 저장소 코드만으로 확인 불가</td></tr>
     </table>
   </div>
@@ -271,26 +326,27 @@ th{background:#f2f4f7;font-weight:600}
       <div>
         <h3 style="font-size:13px;margin:0 0 6px"><span class="tag t-gr">확정</span>결정 사항</h3>
         <ul>
-          <li>방식: 모비티브 프롬프트·서버 변경 (외부 AI 서버 연동 제외)</li>
-          <li>칸마다 후보 3개를 모두 화면에 보여주고 사용자가 1개 선택</li>
-          <li>통과 후보가 없는 칸만 최대 2회 재시도, 그래도 없으면 추천 없는 칸</li>
-          <li>글자 수 초과 시 글자를 자르지 않고 빨간 테두리 + 알림 함께 표시</li>
-          <li>대상 화면: 모비온 v4 신규 화면(adver-v4-frontend)만, Laravel 변경 없음</li>
-          <li>모비티브에서 카피 등록은 막고 목록·수정은 유지</li>
+          <li>변경 범위: ① AI 생성 프롬프트, ② 카피 추가 화면 UI, ③ 서버 글자 수 검수·저장 시 글자 수 유효성 검사·temperature, ④ GPT 비용 확인(OpenAI 사용량 화면)</li>
+          <li>모비티브와의 연동은 지금처럼 유지함 (통계 등을 모비티브에서 계속 확인해야 하기 때문)</li>
+          <li>AI 추천 프롬프트·서버 검수 코드(ItemController·ItemService)는 모비티브에서 수정함</li>
+          <li>핵심 키워드를 카피 추가 화면에서 가져오는 API는 없는 것으로 보고 신규로 추가함</li>
+          <li>모비티브에서 카피 등록을 막지 않고 현행 유지함</li>
+          <li>서버 검수는 후보의 글자 수 범위만 확인해 화면에 표시(제외·재요청 없음), 저장 시에도 글자 수 범위 유효성 검사만 하고 금지 문자·질문형·같은 단어 반복은 서버에서 검사하지 않음, temperature 0.7 진행</li>
+          <li>GPT 비용은 OpenAI 사용량 화면에서 월별로 확인함 (서버에 사용량 기록 코드는 추가하지 않음)</li>
+          <li>핵심 키워드는 광고주센터 &gt; 광고주 광고 설정 &gt; 키워드 설정 &gt; 핵심 키워드에서 가져오며, 모비티브에서는 가져오지 않음</li>
+          <li>위 범위 밖의 부분은 변경하지 않음</li>
+          <li>칸마다 후보 3개를 모두 화면에 보여주고 사용자가 1개 선택 (글자 수가 범위 밖인 후보도 선택 가능, 사람이 고쳐 씀)</li>
+          <li>AI 자동 재시도는 하지 않음 (검수까지만 수행)</li>
+          <li>글자 수 초과 시 글자를 자르지 않고 입력칸 붉은 테두리 + 하단 문구 함께 표시 (현행은 초과분 입력 불가)</li>
+          <li>범위를 벗어난 칸이 있어도 화면에는 그대로 보여주되, 카피 최종 저장은 불가 (저장 시 글자 수 유효성 검사 실패 시 저장 차단)</li>
+          <li>대상 화면: 현재 카피 추가 화면을 그대로 수정 (새 화면을 따로 만들지 않음), 모비온 v4 Laravel 변경 없음</li>
           <li>태그에 핵심 키워드 미리 입력, 광고주 기존 카피 입력란 추가</li>
-          <li>모비티브에서 핵심 키워드를 가져오지 않음 (모비티브와 연동을 끊고 사용하지 않을 예정)</li>
-          <li>모비티브는 데이터 확인만 하는 방향</li>
-          <li>통과 후보가 1~2개뿐인 칸은 있는 만큼만 보여줌</li>
         </ul>
       </div>
       <div>
         <h3 style="font-size:13px;margin:0 0 6px"><span class="tag t-or">남은 일</span>미정·확인 필요</h3>
         <ul>
-          <li>모비티브의 통계 등을 얼마나 사용하는지 확인 필요 (예: 카피별 클릭률 관리)</li>
-          <li>모비티브를 사용하지 않는 경우 신규 화면의 모비티브 iframe까지 함께 작업이 필요한지 확인</li>
-          <li>모비티브 연동을 끊는 경우 위 결정 사항(모비티브 프롬프트·서버 변경, 카피 등록 차단)의 범위 재정리 필요</li>
-          <li>범위 밖 칸이 남은 상태에서 저장 버튼이 막히는지 확인</li>
-          <li>GPT 사용량 기록 도입 후 실제 비용 확인</li>
+          <li>OpenAI 사용량 화면에서 이 기능의 비용만 따로 볼 수 있는지 확인 필요 (다른 기능과 API 키를 공유하면 구분이 어려워 전용 키·프로젝트 분리 검토)</li>
         </ul>
       </div>
     </div>
@@ -299,13 +355,21 @@ th{background:#f2f4f7;font-weight:600}
 
 <!-- ============ 탭 2, 3 (작성 예정) ============ -->
 <div class="page wide" id="demo">
-  <div class="demo-note">현행 화면 재현 (그림만, 동작 없음) · 광고그룹 생성 &gt; 카피 &gt; [+ 새로운 카피 등록하기] 클릭 시 열리는 패널 · 스크린샷에 보이지 않은 5번 칸 아래와 하단 영역은 확인 필요</div>
+  <div class="demo-note">기존 화면은 그림만(동작 없음), 위쪽 [다음] 버튼을 누르면 새 기능이 순서대로 동작함 (핵심 키워드 태그, 광고주 기존 카피, 후보 3개 라디오 선택, 글자 수 초과 문구, 저장). 화면을 직접 눌러 볼 수도 있음 · 주황색 [신규]·[변경] 표시는 이번에 바뀌는 부분 · 값은 모두 예시값</div>
   <iframe id="demoFrame" class="frame" title="현행 화면 데모"></iframe>
   <script type="text/template" id="demoSrc"><!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f6f6f6;font-family:"Noto Sans KR","Malgun Gothic",sans-serif;font-size:13px;color:#333}
+.ctl{background:#fffbe6;border-bottom:1px dashed #d9b800;padding:6px 18px;font-size:12px;color:#7a6500;display:flex;gap:10px;align-items:center}
+.ctl{position:sticky;top:0;z-index:50;flex-wrap:wrap}
+.ctl button{font:inherit;font-weight:700;padding:3px 12px;border:1px solid #d9b800;background:#fff;color:#7a6500;border-radius:4px;cursor:pointer}
+.ctl button:disabled{opacity:.4;cursor:default}
+.ctl #next{background:#2563eb;border-color:#2563eb;color:#fff}
+.ctl #cap{font-weight:700;color:#5c4a00}
+.hl{outline:2px solid #f5b400;outline-offset:3px;border-radius:4px}
+#toast{display:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;max-width:80%;background:#333;color:#fff;font-size:13px;padding:10px 16px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .head{height:56px;background:#fff;border-bottom:1px solid #ddd;display:flex;align-items:center;gap:14px;padding:0 18px}
 .head .x{width:18px;height:18px;position:relative}
 .head .x:before,.head .x:after{content:"";position:absolute;left:8px;top:-1px;width:2px;height:20px;background:#555}
@@ -317,55 +381,547 @@ body{margin:0;background:#f6f6f6;font-family:"Noto Sans KR","Malgun Gothic",sans
 .card h2{margin:0 0 22px;padding-bottom:10px;border-bottom:1px solid #ddd;font-size:15px;font-weight:700;color:#444}
 .grid{display:grid;grid-template-columns:140px minmax(0,360px) 90px 140px minmax(0,360px);row-gap:12px;align-items:center;padding:0 14px}
 .grid .l{color:#444;font-size:13px}
-.in{height:27px;border:1px solid #ccc;border-radius:3px;background:#fff;padding:0 13px;display:flex;align-items:center;color:#333;font-size:13px}
+.in{height:27px;width:100%;border:1px solid #ccc;border-radius:3px;background:#fff;padding:0 13px;display:flex;align-items:center;color:#333;font:inherit;font-size:13px;outline:0}
+input.in::placeholder{color:#bbb;font-size:12.5px}
 .in.ro{background:#f6f6f6;color:#888}
-.in.ph{color:#bbb;font-size:12.5px}
-.sel{justify-content:space-between;padding:0 18px;height:27px;font-size:14px}
+.sel{justify-content:space-between;padding:0 18px;font-size:14px}
 .sel i{width:7px;height:7px;border-right:1.5px solid #333;border-bottom:1.5px solid #333;transform:rotate(45deg);margin-top:-3px}
 .radios{display:flex;gap:16px;align-items:center}
 .radios label{display:flex;align-items:center;gap:7px;color:#444}
 .rd{width:15px;height:15px;border-radius:50%;border:1px solid #ccc;background:#fff;position:relative}
 .rd.on{border-color:#4a9a2b}.rd.on:after{content:"";position:absolute;left:3px;top:3px;width:7px;height:7px;border-radius:50%;background:#4a9a2b}
-.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #ccc;background:#f1f1f1;border-radius:14px;padding:3px 9px;font-size:12px;color:#222}
-.xc{width:13px;height:13px;border:1px solid #999;border-radius:50%;position:relative;display:inline-block;flex:none}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #ccc;background:#f1f1f1;border-radius:14px;padding:3px 9px;font-size:12px;color:#222;margin:0 6px 6px 0}
+.xc{width:13px;height:13px;border:1px solid #999;border-radius:50%;position:relative;display:inline-block;flex:none;cursor:pointer}
 .xc:before,.xc:after{content:"";position:absolute;left:5px;top:2px;width:1px;height:7px;background:#999}
 .xc:before{transform:rotate(45deg)}.xc:after{transform:rotate(-45deg)}
+.bd{font-style:normal;font-size:10px;font-weight:700;color:#fff;background:#f08a24;border-radius:3px;padding:0 5px;margin-left:5px;vertical-align:1px}
+.cap{font-size:11.5px;color:#8a8a8a;margin-top:2px}
 .btnrow{border-top:1px solid #ddd;margin-top:28px;padding-top:26px;text-align:center}
-.btn{display:inline-block;background:#87b650;color:#fff;font-weight:700;font-size:14px;border-radius:3px;padding:6px 32px}
-.row{display:flex;align-items:center;margin:0 0 28px;padding-left:14px}
+.btn{display:inline-block;background:#87b650;color:#fff;font-weight:700;font-size:14px;border-radius:3px;padding:6px 32px;cursor:pointer;border:0;font-family:inherit}
+.slot{margin:0 0 22px}
+.row{display:flex;align-items:center;margin:0 0 6px;padding-left:14px}
 .row .l{width:81px;color:#444}
 .row .box{width:448px;position:relative}
-.row .box .in{height:27px;padding-right:30px}
+.row .box .in{padding-right:30px}
 .row .box .xc{position:absolute;right:5px;top:7px}
 .row .box .in.red{border-color:#e8606a}
-.cnt{margin-left:9px;font-size:12px;color:#444}.cnt b{color:#7cb342;font-weight:700}
+.cnt{margin-left:9px;font-size:12px;color:#444}.cnt b{color:#7cb342;font-weight:700}.cnt b.over{color:#e8606a}
+.cands{margin-left:95px}
+.cand{display:flex;align-items:center;gap:8px;width:448px;padding:4px 8px;font-size:12.5px;border-radius:3px;cursor:pointer}
+.cand:hover{background:#f3f8ec}
+.cand.on{background:#eaf4dd}
+.cand input{accent-color:#4a9a2b;margin:0}
+.cand em{margin-left:auto;font-style:normal;color:#9a9a9a;font-size:11.5px}
+.stat{font-size:11.5px;color:#8a8a8a;margin:3px 0 0 8px}
+.stat.warn{color:#d9534f}
 </style></head><body>
+<div class="ctl"><b>데모 진행</b> <button id="prev">◀ 이전</button><button id="next">다음 ▶</button> <span id="stepNo"></span> <span id="cap"></span> <span>· 실제 화면에는 없음 · 값은 모두 예시값</span></div>
+<div id="toast"></div>
 <div class="head"><span class="x"></span><h1>카피 추가</h1></div>
 <div class="wrap">
  <div class="card sh">
   <h2>AI 카피 추천 셋팅</h2>
   <div class="grid">
-   <span class="l">회사명</span><div class="in">카테고리테스트</div><span></span><span class="l">회사 카테고리</span><div class="in ro">생활 &gt; 애완 &gt; 애완용품</div>
-   <span class="l">광고 목적</span><div class="radios"><label><span class="rd on"></span>브랜딩</label><label><span class="rd"></span>유입</label><label><span class="rd"></span>전환</label></div><span></span><span class="l">타겟팅 성별</span><div class="radios"><label><span class="rd"></span>전체</label><label><span class="rd on"></span>남자</label><label><span class="rd"></span>여자</label></div>
-   <span class="l">타겟팅 나이</span><div class="in sel">전체<i></i></div><span></span><span></span><div><span class="chip">25~27 <span class="xc"></span></span></div>
-   <span class="l">태그 추가</span><div class="in ph">태그 작성 후 엔터(ENTER)키를 눌러주세요.</div><span></span><span></span><span></span>
+   <span class="l">회사명</span><div class="in">마이리얼트립</div><span></span><span class="l">회사 카테고리</span><div class="in ro">여행/레저 &gt; 여행사</div>
+   <span class="l">광고 목적</span><div class="radios"><label><span class="rd on"></span>브랜딩</label><label><span class="rd"></span>유입</label><label><span class="rd"></span>전환</label></div><span></span><span class="l">타겟팅 성별</span><div class="radios"><label><span class="rd on"></span>전체</label><label><span class="rd"></span>남자</label><label><span class="rd"></span>여자</label></div>
+   <span class="l">타겟팅 나이</span><div class="in sel">전체<i></i></div><span></span><span></span><div><span class="chip">45~54 <span class="xc"></span></span></div>
+   <span class="l">태그 추가<i class="bd">변경</i></span><input class="in" id="tagIn" placeholder="태그 작성 후 엔터(ENTER)키를 눌러주세요."><span></span><span></span><span></span>
+   <span></span><div style="grid-column:2/6"><div id="tags"></div><div class="cap" id="tagCap"></div></div>
+   <span class="l">광고주 기존 카피<i class="bd">신규</i></span><div><input class="in" id="oldCopy" maxlength="50" placeholder="이미 쓰고 있는 카피가 있으면 입력해주세요. (선택)"><div id="oldMsg" style="display:none;color:#d9534f;font-size:12px;margin-top:4px">*사용가능한 특수 문자는 !@#$%^&*()-+=-"'? 입니다.</div></div><span></span><span></span><span></span>
   </div>
-  <div class="btnrow"><span class="btn">AI 추천</span></div>
+  <div class="btnrow"><button class="btn" id="go">AI 추천</button></div>
  </div>
  <div class="card">
   <h2>AI 카피 등록</h2>
-  <div class="row"><span class="l">카피 그룹명</span><div class="box" style="width:448px"><div class="in ph">그룹 이름을 입력해주세요.</div><span class="xc"></span></div></div>
-  <div class="row"><span class="l">카피 문구 (1)</span><div class="box"><div class="in ph red">카피 문구를 입력해주세요. (3~7자 이내)</div><span class="xc"></span></div><span class="cnt"><b>0자</b> / 3~7자 이내</span></div>
-  <div class="row"><span class="l">카피 문구 (2)</span><div class="box"><div class="in ph red">카피 문구를 입력해주세요. (8~13자 이내)</div><span class="xc"></span></div><span class="cnt"><b>0자</b> / 8~13자 이내</span></div>
-  <div class="row"><span class="l">카피 문구 (3)</span><div class="box"><div class="in ph red">카피 문구를 입력해주세요. (15~25자 이내)</div><span class="xc"></span></div><span class="cnt"><b>0자</b> / 15~25자 이내</span></div>
-  <div class="row"><span class="l">카피 문구 (4)</span><div class="box"><div class="in ph red">카피 문구를 입력해주세요. (20~40자 이내)</div><span class="xc"></span></div><span class="cnt"><b>0자</b> / 20~40자 이내</span></div>
-  <div class="row"><span class="l">카피 문구 (5)</span><div class="box"><div class="in ph red">카피 문구를 입력해주세요. (20~40자 이내)</div><span class="xc"></span></div><span class="cnt"><b>0자</b> / 20~40자 이내</span></div>
+  <div class="slot"><div class="row"><span class="l">카피 그룹명</span><div class="box"><input class="in" placeholder="그룹 이름을 입력해주세요."></div></div></div>
+  <div id="slots"></div>
+  <div class="btnrow"><button class="btn" id="save">저장</button><div class="stat" id="saveMsg" style="margin:10px 0 0;font-size:12px"></div></div>
  </div>
 </div>
+<script>
+// ===== 데모 데이터 (예시값, 실제 API 응답으로 교체 가능) =====
+const DATA={
+  coreKeywords:["여행사","패키지여행","자유여행","항공권","호텔"],
+  maxTags:10,
+  range:{c1:[3,7],c2:[8,13],c3:[15,25],c4:[20,40],c5:[20,40]},
+  // 칸별 후보 3개 (재시도 없음, 글자 수 범위 밖 후보 포함)
+  cand:{
+    c1:["편한 자유여행","항공권 비교","자유여행 가볍게 떠나기"],
+    c2:["항공권과 호텔 한 번에","자유여행 일정 쉽게 짜기","패키지여행 일정 한눈에"],
+    c3:["패키지여행부터 자유여행까지 맞춤 추천","항공권과 호텔을 함께 비교하고 예약","여행"],
+    c4:["패키지와 자유여행 중 취향에 맞는 일정을 골라 보세요","항공권과 호텔을 한곳에서 비교하고 예약까지 끝내세요","여행 준비는 항공권 검색부터 호텔 예약까지 한 번에"],
+    c5:["마이리얼트립","마이리얼트립에서 항공권과 호텔을 함께 알아보세요","항공권부터 호텔까지 마이리얼트립에서 한 번에 준비하세요"]
+  }
+};
+// ===== 서버 글자 수 검수 (표시용, 제외·재요청 없음) =====
+const len=s=>[...s].length;
+// ===== 태그 =====
+let tags=[...DATA.coreKeywords];
+const tagsEl=document.getElementById("tags"),tagIn=document.getElementById("tagIn");
+function renderTags(){
+  tagsEl.innerHTML=tags.map((t,i)=>`<span class="chip">${t} <span class="xc" data-i="${i}"></span></span>`).join("");
+  document.getElementById("tagCap").textContent=`태그 ${tags.length}/${DATA.maxTags} · 광고주센터 핵심 키워드 ${DATA.coreKeywords.length}개가 미리 입력됨 (예시값)`;
+}
+tagsEl.onclick=e=>{const i=e.target.dataset.i; if(i!==undefined){tags.splice(+i,1);renderTags()}};
+tagIn.onkeydown=e=>{
+  if(e.key!=="Enter") return;
+  const v=tagIn.value.trim();
+  if(v&&!tags.includes(v)&&tags.length<DATA.maxTags){tags.push(v);renderTags()}
+  tagIn.value="";
+};
+renderTags();
+// ===== 카피 칸 =====
+const slotsEl=document.getElementById("slots");
+const keys=["c1","c2","c3","c4","c5"];
+slotsEl.innerHTML=keys.map((k,i)=>{const [a,b]=DATA.range[k];return `
+ <div class="slot" data-k="${k}">
+  <div class="row"><span class="l">카피 문구 (${i+1})</span>
+   <div class="box"><input class="in red" placeholder="카피 문구를 입력해주세요. (${a}~${b}자 이내)"></div>
+   <span class="cnt"><b>0자</b> / ${a}~${b}자 이내</span></div>
+  <div class="ovmsg" style="display:none;margin:0 0 4px 109px;font-size:12px;color:#d9534f">*글자수가 초과되었습니다</div>
+  <div class="cands"></div>
+ </div>`}).join("");
+const over={};
+function refresh(slot){
+  const k=slot.dataset.k,[a,b]=DATA.range[k],inp=slot.querySelector("input.in"),n=len(inp.value);
+  inp.classList.toggle("red",n<a||n>b);
+  const bEl=slot.querySelector(".cnt b");bEl.textContent=n+"자";bEl.classList.toggle("over",n>b);
+}
+slotsEl.querySelectorAll(".slot").forEach((slot,idx)=>{
+  const k=slot.dataset.k,[a,b]=DATA.range[k],inp=slot.querySelector("input.in");
+  inp.addEventListener("input",()=>{
+    refresh(slot);
+    const n=len(inp.value);
+    // 변경: 글자 수 초과 시 자르지 않고 붉은 테두리 + 입력칸 하단 문구
+    slot.querySelector(".ovmsg").style.display=n>b?"block":"none";
+    over[k]=n>b;
+    // 직접 수정하면 후보 선택 해제
+    slot.querySelectorAll(".cand").forEach(c=>{const r=c.querySelector("input");if(r.checked&&r.dataset.t!==inp.value){r.checked=false;c.classList.remove("on")}});
+  });
+});
+// ===== 토스트 (실제 화면의 얼럿 대용) =====
+let silent=false,toastTimer;
+const toastEl=document.getElementById("toast");
+function toast(t){
+  if(silent) return;
+  toastEl.textContent=t;toastEl.style.display="block";
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toastEl.style.display="none"},4500);
+}
+const $=id=>document.getElementById(id);
+const groupIn=document.querySelector(".slot:not([data-k]) input.in");
+const slotOf=k=>slotsEl.querySelector('[data-k="'+k+'"]');
+function setVal(inp,v){inp.value=v;inp.dispatchEvent(new Event("input"))}
+// ===== 저장 (저장 시 유효성 검사: 글자 수 범위만 확인) =====
+function doSave(){
+  const msg=$("saveMsg"),bad=[];
+  keys.forEach((k,i)=>{
+    const v=slotOf(k).querySelector("input.in").value,[a,b]=DATA.range[k],n=len(v);
+    if(n<a||n>b) bad.push((i+1)+"번 카피 ("+a+"~"+b+"자, 현재 "+n+"자)");
+  });
+  if(bad.length){
+    msg.className="stat warn";msg.style.color="";msg.textContent="[데모 표시] 저장 불가 · "+bad.join(" / ");
+    toast("[얼럿 예시] 저장할 수 없습니다. "+bad.join(" / "));
+  }else{
+    msg.className="stat";msg.style.color="#4a9a2b";msg.textContent="[데모 표시] 저장됨 · 글자 수 검사 통과";
+  }
+}
+$("save").onclick=doSave;
+// ===== AI 추천 =====
+let goCnt=0;
+function doGo(){
+  const oc=$("oldCopy").value,oldMsg=$("oldMsg");
+  const badCh=/[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ\s!@#$%^&*()\-+="'?]/.test(oc);
+  oldMsg.style.display=badCh?"block":"none";
+  if(badCh){toast("[얼럿 예시] 사용할 수 없는 특수 문자가 있습니다. (얼럿 문구 미정)");return}
+  if(goCnt>=3){toast("[얼럿 예시] AI 추천은 총 3회까지 가능합니다. (실제는 세션 만료 시 다시 가능)");return}
+  goCnt++;
+  keys.forEach(k=>{
+    const slot=slotOf(k),box=slot.querySelector(".cands"),[a,b]=DATA.range[k];
+    const list=DATA.cand[k];
+    const outN=list.filter(s=>len(s)<a||len(s)>b).length;
+    let h=list.map(s=>{const bad=len(s)<a||len(s)>b;return '<label class="cand"><input type="radio" name="'+k+'" data-t="'+s+'"><span>'+s+'</span><em'+(bad?' style="color:#e8606a;font-weight:700"':"")+'>'+len(s)+'자</em></label>'}).join("");
+    h+='<div class="stat'+(outN?" warn":"")+'">[데모 표시] 서버 검수: 글자 수 '+a+'~'+b+'자 기준 범위 밖 '+outN+'개 (제외·재요청 없음)</div>';
+    box.innerHTML=h;
+    box.querySelectorAll(".cand input").forEach(r=>r.onchange=()=>{
+      setVal(slot.querySelector("input.in"),r.dataset.t);
+      box.querySelectorAll(".cand").forEach(c=>c.classList.toggle("on",c.querySelector("input").checked));
+    });
+  });
+}
+$("go").onclick=doGo;
+// ===== 단계별 안내 (다음 버튼) =====
+function pick(k,i){const r=slotOf(k).querySelectorAll(".cand input")[i];r.checked=true;r.dispatchEvent(new Event("change"))}
+function reset(){
+  tags=[...DATA.coreKeywords];renderTags();tagIn.value="";
+  $("oldCopy").value="";$("oldMsg").style.display="none";
+  keys.forEach(k=>{const sl=slotOf(k);setVal(sl.querySelector("input.in"),"");sl.querySelector(".cands").innerHTML=""});
+  groupIn.value="";$("saveMsg").textContent="";goCnt=0;toastEl.style.display="none";
+}
+const STEPS=[
+ {cap:"화면 진입: 광고주 핵심 키워드 5개가 태그로 미리 입력됨",hl:["tags"],run(){}},
+ {cap:"태그를 입력하고 엔터: 새 태그가 추가됨 (최대 10개)",hl:["tagIn","tags"],run(){tagIn.value="가성비";tagIn.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter"}))}},
+ {cap:"핵심 키워드 태그도 x를 누르면 삭제됨 (예: 호텔)",hl:["tags"],run(){tags.splice(tags.indexOf("호텔"),1);renderTags()}},
+ {cap:"광고주 기존 카피 입력 (사용 불가 특수 문자 ~ 포함)",hl:["oldCopy"],run(){$("oldCopy").value="가볍게 떠나는 자유여행~"}},
+ {cap:"[AI 추천] 클릭: 얼럿이 뜨고 입력칸 하단에 사용 가능 문자 안내 문구가 나옴",hl:["go","oldMsg"],run(){doGo()}},
+ {cap:"특수 문자를 고치고 [AI 추천] 클릭: 칸마다 후보 3개 노출, 글자 수가 범위 밖인 후보는 글자 수가 빨간색",hl:["go","slots"],run(){$("oldCopy").value="가볍게 떠나는 자유여행!";doGo()}},
+ {cap:"1번 칸에서 글자 수가 넘는 후보를 선택: 입력칸 붉은 테두리와 하단 문구가 나옴",hl:["c1"],run(){pick("c1",2)}},
+ {cap:"직접 고쳐 쓰면 후보 선택이 해제되고 문구가 사라짐",hl:["c1"],run(){setVal(slotOf("c1").querySelector("input.in"),"가벼운 여행")}},
+ {cap:"2~5번 칸 후보를 고르고 (5번은 글자 수 미달 후보) 그룹명 입력 후 [저장]: 범위 밖 칸이 있어 저장 불가",hl:["save","c5"],run(){pick("c2",0);pick("c3",0);pick("c4",0);pick("c5",0);groupIn.value="여행 카피 1";doSave()}},
+ {cap:"5번 칸을 범위 안 후보로 바꾸고 [저장]: 저장됨",hl:["save"],run(){pick("c5",1);doSave()}}
+];
+let cur=0;
+function target(id){return keys.includes(id)?slotOf(id):$(id)}
+function goto(n){
+  silent=true;reset();
+  for(let i=1;i<n;i++) STEPS[i].run();
+  silent=false;
+  if(n>0) STEPS[n].run();
+  cur=n;
+  document.querySelectorAll(".hl").forEach(e=>e.classList.remove("hl"));
+  STEPS[n].hl.forEach(id=>target(id).classList.add("hl"));
+  $("stepNo").textContent=(n+1)+" / "+STEPS.length;
+  $("cap").textContent=STEPS[n].cap;
+  $("prev").disabled=n===0;
+  $("next").textContent=n===STEPS.length-1?"처음부터 ↺":"다음 ▶";
+  // scrollIntoView는 바깥 페이지까지 움직이므로, 데모 화면 안에서만 스크롤
+  const el=target(STEPS[n].hl[STEPS[n].hl.length-1]),r=el.getBoundingClientRect();
+  window.scrollTo({top:Math.max(0,window.scrollY+r.top-window.innerHeight/2+r.height/2),behavior:"smooth"});
+}
+$("prev").onclick=()=>goto(cur-1);
+$("next").onclick=()=>goto(cur>=STEPS.length-1?0:cur+1);
+goto(0);
+<\/script>
 </body></html>
 </script>
 </div>
-<div class="page" id="spec"><div class="ph">화면설계서 탭은 아직 작성 전임 (개요 확정 후 작성)</div></div>
+<div class="page wide" id="spec">
+  <div class="demo-note">번호 배지를 누르면 오른쪽 설명으로 이동함 · 기존 / 변경 / 신규 태그는 이번 기획 기준 · 목업의 값은 모두 예시값</div>
+  <iframe id="specFrame" class="frame" style="height:900px" title="화면설계서"></iframe>
+  <script type="text/template" id="specSrc"><!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#f6f6f6;font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;font-size:13px;color:#333}
+.wrap{display:flex;height:100%}
+.mock{flex:1;min-width:0;overflow:auto;padding:26px 22px 60px}
+.panel{width:440px;flex:none;overflow:auto;background:#fff;border-left:1px solid #e4e7ec}
+@media(max-width:900px){.wrap{flex-direction:column;height:auto}.mock{overflow:visible}.panel{width:auto;border-left:0;border-top:1px solid #e4e7ec;overflow:visible}html,body{height:auto}}
+/* 배지 */
+.nb{position:relative}
+.bg{position:absolute;top:-9px;left:-9px;z-index:99;background:#d92d20;color:#fff;font:700 11px/1 Consolas,monospace;font-style:normal;padding:3px 5px;border-radius:2px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.bg:hover{background:#b42318}
+.bg.pulse,.nb.pulse{outline:2px solid #f5b400;outline-offset:2px}
+/* 목업 */
+.head{height:50px;background:#fff;border:1px solid #ddd;border-radius:6px 6px 0 0;display:flex;align-items:center;gap:12px;padding:0 16px;margin-bottom:14px}
+.head .x{font-size:22px;color:#555;line-height:1}
+.head h1{margin:0;font-size:18px}
+.card{background:#fff;border:1px solid #e4e4e4;border-radius:6px;margin:0 0 30px;padding:22px 26px 20px}
+.card h2{margin:0 0 20px;padding-bottom:10px;border-bottom:1px solid #ddd;font-size:15px;color:#444}
+.grid{display:grid;grid-template-columns:110px minmax(0,1fr) 24px 110px minmax(0,1fr);row-gap:16px;align-items:center}
+.l{color:#444}
+.in{height:27px;width:100%;border:1px solid #ccc;border-radius:3px;background:#fff;padding:0 12px;display:flex;align-items:center;font:inherit;color:#333}
+.in.ro{background:#f6f6f6;color:#888}
+.in.red{border-color:#e8606a;color:#333}
+.in.ph{color:#bbb;font-size:12px}
+.sel{justify-content:space-between}
+.radios{display:flex;gap:14px;align-items:center}
+.radios label{display:flex;align-items:center;gap:6px}
+.rd{width:14px;height:14px;border-radius:50%;border:1px solid #ccc;background:#fff;position:relative;flex:none}
+.rd.on{border-color:#4a9a2b}.rd.on:after{content:"";position:absolute;left:3px;top:3px;width:6px;height:6px;border-radius:50%;background:#4a9a2b}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #ccc;background:#f1f1f1;border-radius:14px;padding:2px 9px;font-size:12px;margin:6px 6px 0 0}
+.chip u{text-decoration:none;color:#999;font-size:11px}
+.tgn{font-style:normal;font-size:10px;font-weight:700;color:#fff;border-radius:3px;padding:0 5px;margin-left:5px;vertical-align:1px}
+.tgn.chg{background:#f08a24}.tgn.new{background:#2f80ed}
+.cap{font-size:11.5px;color:#8a8a8a;margin-top:4px}
+.btnrow{border-top:1px solid #ddd;margin-top:26px;padding-top:24px;text-align:center}
+.btn{display:inline-block;background:#87b650;color:#fff;font-weight:700;font-size:14px;border-radius:3px;padding:6px 30px;border:0;font-family:inherit}
+.inl{display:inline-block}
+.row{display:flex;align-items:flex-start;margin:0 0 20px}
+.row .l{width:92px;padding-top:4px;flex:none}
+.row .box{width:420px;max-width:100%}
+.cnt{margin-left:10px;padding-top:4px;font-size:12px;color:#444;white-space:nowrap}
+.cnt b{color:#7cb342}.cnt b.over{color:#e8606a}
+.cands{margin:4px 0 0 92px;width:420px;max-width:100%;padding:2px 0}
+.cand{display:flex;align-items:center;gap:8px;padding:4px 8px;font-size:12.5px;border-radius:3px}
+.cand.on{background:#eaf4dd}
+.cand em{margin-left:auto;font-style:normal;color:#9a9a9a;font-size:11.5px}
+.cand .rd{border-radius:50%}
+.alert{margin:8px 0 0 92px;width:300px;background:#fff;border:1px solid #bbb;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.25);padding:12px 14px;font-size:12.5px}
+.alert b{display:block;margin-bottom:6px;font-size:12px;color:#666}
+.alert .ok{display:block;margin:10px 0 0 auto;width:54px;text-align:center;background:#2563eb;color:#fff;border-radius:4px;padding:2px 0;font-size:12px}
+.none{margin:4px 0 0 92px;width:420px;max-width:100%;font-size:12px;color:#d9534f;padding:2px 8px}
+.srv{border:1px dashed #98a2b3;background:#fafbfc;border-radius:8px;padding:22px 22px 16px}
+.srv h2{margin:0 0 14px;font-size:14px;color:#444}
+.srv .grp{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 16px}
+.sb{border:1px solid #d0d5dd;background:#fff;border-radius:6px;padding:10px 12px;font-size:12px;color:#444;min-height:62px}
+.sb b{display:block;font-size:12.5px;margin-bottom:3px;color:#1d2433}
+.mnote{font-size:11.5px;color:#667085;margin:0 0 6px}
+/* 패널 */
+.vh{position:sticky;top:0;z-index:5;background:#f9fafb;border-bottom:1px solid #e4e7ec;padding:10px 16px;font-size:12px;line-height:1.7}
+.vh b{font-size:12.5px}
+.vh .ok{color:#039855;font-weight:700}.vh .ng{color:#d92d20;font-weight:700}
+.vh .row2{display:flex;gap:6px 14px;flex-wrap:wrap}
+.items{padding:6px 16px 60px}
+.it{padding:14px 8px 12px;border-bottom:1px solid #eef0f3;scroll-margin-top:90px}
+.it.hl{animation:blink 1.6s ease}
+@keyframes blink{0%,100%{background:transparent}15%,55%{background:#fff3b0}}
+.it .t{font-size:13px;font-weight:700;margin-bottom:6px;cursor:pointer}
+.it .t:hover{color:#2563eb}
+.tg{display:inline-block;font-size:11px;font-weight:700;padding:0 7px;border-radius:4px;margin-left:6px;vertical-align:1px}
+.tg.old{background:#f2f4f7;color:#667085}.tg.chg{background:#fffaeb;color:#dc6803}.tg.new{background:#eff4ff;color:#2563eb}
+.desc .l1{padding-left:1.4em;text-indent:-1.4em;white-space:pre-wrap;line-height:1.65;font-size:12.5px}
+.desc .l2,.desc .l3,.desc .nt{display:flex;gap:.45em;white-space:pre-wrap;line-height:1.65;font-size:12.5px;color:#475467}
+.desc .l2{padding-left:1.6em}
+.desc .l3{padding-left:4.6em}
+.desc .nt{padding-left:1.6em}
+.desc .lb{flex:none}
+.desc .l2 .lb{min-width:2.3em}
+.desc .l3 .lb{min-width:1.6em}
+</style></head><body>
+<div class="wrap">
+<div class="mock">
+ <div class="head"><span class="x">×</span><h1>카피 추가</h1></div>
+ <div class="mnote">※ 목업의 문구·숫자는 모두 예시값. 빨간 번호 배지를 누르면 오른쪽 설명으로 이동함</div>
+
+ <div class="card nb" style="margin-top:22px">
+  <i class="bg" data-id="1">1</i>
+  <h2>AI 카피 추천 셋팅</h2>
+  <div class="grid">
+   <span class="l">회사명</span>
+   <div class="nb"><div class="in">마이리얼트립</div><i class="bg" data-id="1-1">1-1</i></div><span></span>
+   <span class="l">회사 카테고리</span>
+   <div class="nb"><div class="in ro">여행/레저 &gt; 여행사</div><i class="bg" data-id="1-2">1-2</i></div>
+
+   <span class="l">광고 목적</span>
+   <div class="nb"><div class="radios"><label><span class="rd on"></span>브랜딩</label><label><span class="rd"></span>유입</label><label><span class="rd"></span>전환</label></div><i class="bg" data-id="1-3" style="left:-26px">1-3</i></div><span></span>
+   <span class="l">타겟팅 성별</span>
+   <div class="nb"><div class="radios"><label><span class="rd on"></span>전체</label><label><span class="rd"></span>남자</label><label><span class="rd"></span>여자</label></div><i class="bg" data-id="1-4" style="left:-26px">1-4</i></div>
+
+   <span class="l">타겟팅 나이</span>
+   <div class="nb"><div class="in sel">전체<span>⌄</span></div><i class="bg" data-id="1-5">1-5</i></div><span></span><span></span>
+   <div><span class="chip">45~54 <u>⊗</u></span></div>
+
+   <span class="l" style="align-self:start;height:27px;display:flex;align-items:center">태그 추가<i class="tgn chg">변경</i></span>
+   <div class="nb" style="grid-column:2/6">
+    <div class="in ph">태그 작성 후 엔터(ENTER)키를 눌러주세요.</div>
+    <div><span class="chip">여행사 <u>⊗</u></span><span class="chip">패키지여행 <u>⊗</u></span><span class="chip">자유여행 <u>⊗</u></span><span class="chip">항공권 <u>⊗</u></span><span class="chip">호텔 <u>⊗</u></span></div>
+    <div class="cap">태그 5/10 · 광고주센터 핵심 키워드 5개가 미리 입력됨 (예시값)</div>
+    <i class="bg" data-id="1-6">1-6</i>
+   </div>
+
+   <span class="l">광고주 기존 카피<i class="tgn new">신규</i></span>
+   <div class="nb" style="grid-column:2/6"><div class="in ph">이미 쓰고 있는 카피가 있으면 입력해주세요. (선택)</div><div class="cap" style="color:#d9534f">*사용가능한 특수 문자는 !@#$%^&*()-+=-"'? 입니다.</div><i class="bg" data-id="1-7">1-7</i></div>
+  </div>
+  <div class="btnrow"><span class="nb inl"><button class="btn">AI 추천</button><i class="bg" data-id="1-8">1-8</i></span></div>
+ </div>
+
+ <div class="card nb">
+  <i class="bg" data-id="2">2</i>
+  <h2>AI 카피 등록</h2>
+  <div class="row"><span class="l">카피 그룹명</span><div class="box nb"><div class="in ph">그룹 이름을 입력해주세요.</div><i class="bg" data-id="2-1">2-1</i></div></div>
+
+  <div class="row" style="margin-bottom:0"><span class="l">카피 문구 (1)</span><div class="box nb"><div class="in">편한 자유여행</div><i class="bg" data-id="2-2">2-2</i></div>
+   <span class="cnt nb"><b>7자</b> / 3~7자 이내<i class="bg" data-id="2-3">2-3</i></span></div>
+  <div class="cands nb">
+   <div class="cand on"><span class="rd on"></span>편한 자유여행<em>7자</em></div>
+   <div class="cand"><span class="rd"></span>항공권 비교<em>6자</em></div>
+   <div class="cand"><span class="rd"></span>맞춤 패키지<em>6자</em></div>
+   <i class="bg" data-id="2-4">2-4</i>
+  </div>
+
+  <div class="row" style="margin:20px 0 0"><span class="l">카피 문구 (2)</span><div class="box"><div class="in red">항공권과 호텔을 한 번에 비교하고 예약</div></div>
+   <span class="cnt"><b class="over">21자</b> / 8~13자 이내</span></div>
+  <div class="nb" style="margin:6px 0 0 92px;font-size:12px;color:#d9534f;width:max-content">*글자수가 초과되었습니다<i class="bg" data-id="2-5" style="left:-30px">2-5</i></div>
+
+  <div class="row" style="margin:20px 0 0"><span class="l">카피 문구 (3)</span><div class="box"><div class="in red ph">카피 문구를 입력해주세요. (15~25자 이내)</div></div>
+   <span class="cnt"><b>0자</b> / 15~25자 이내</span></div>
+  <div class="cands" style="margin-top:4px">
+   <div class="cand"><span class="rd"></span>패키지여행부터 자유여행까지 한 번에 비교하고 예약하기<em style="color:#d92d20;font-weight:700">29자</em></div>
+   <div class="cand"><span class="rd"></span>원하는 일정대로 떠나는 자유여행<em>17자</em></div>
+   <div class="cand"><span class="rd"></span>항공권과 호텔 한 번에 비교 예약<em>18자</em></div>
+  </div>
+
+  <div class="row" style="margin:20px 0 0"><span class="l">카피 문구 (4)</span><div class="box"><div class="in red ph">카피 문구를 입력해주세요. (20~40자 이내)</div></div>
+   <span class="cnt"><b>0자</b> / 20~40자 이내</span></div>
+  <div class="row" style="margin:20px 0 0"><span class="l">카피 문구 (5)</span><div class="box"><div class="in red ph">카피 문구를 입력해주세요. (20~40자 이내)</div></div>
+   <span class="cnt"><b>0자</b> / 20~40자 이내</span></div>
+
+  <div class="btnrow"><span class="nb inl"><button class="btn">저장</button><i class="bg" data-id="2-6">2-6</i></span></div>
+ </div>
+
+</div>
+
+<div class="panel">
+ <div class="vh" id="vh"></div>
+ <div class="items" id="items"></div>
+</div>
+</div>
+
+<script>
+// ===== 디스크립션 데이터 (개조식 명사형, 문체 규칙: description-style.md) =====
+// 문자열 = 1단계(a. b. c. 자동 부여), ["-", 문구] = 2단계, ["※", 문구] = 비고
+const ITEMS=[
+ {id:"1",t:"AI 카피 추천 셋팅",tag:"변경",L:[
+  "AI 추천에 쓰는 입력값을 모으는 영역",
+  "[AI 추천] 클릭 시 입력값으로 카피 후보 요청",
+  ["-","입력값: 회사명·업종·광고 목적·광고 대상(성별/나이)·태그·광고주 기존 카피"]]},
+ {id:"1-1",t:"회사명",tag:"기존",L:[
+  "광고주 사이트명이 미리 채워진 입력칸 (수정 가능)",
+  ["-","미리 채우는 값: 광고주 계정에 저장된 사이트명"],
+  "AI 추천 클릭 시 입력된 값을 프롬프트의 광고주 이름으로 전달",
+  ["-","전달 값 이름: siteTitle (사이트명)"]]},
+ {id:"1-2",t:"회사 카테고리",tag:"기존",L:[
+  "광고주 업종 표시 (읽기 전용, 회색 배경)",
+  ["-","표시 값: 광고주에 등록된 업종의 대·중·소 분류 (&gt;로 연결)"],
+  "AI 추천 클릭 시 업종을 프롬프트의 광고주 카테고리로 전달",
+  ["-","전달 값 이름: corpCategory"],
+  ["-","대·중·소 분류는 쉼표로 이어서 전달"]]},
+ {id:"1-3",t:"광고 목적",tag:"기존",L:[
+  "브랜딩 / 유입 / 전환 중 1개 선택 (라디오)",
+  ["-","기본값: 브랜딩"],
+  "AI 추천 클릭 시 선택값을 프롬프트의 광고 목적으로 전달",
+  ["-","전달 값 이름: adPurpose"]]},
+ {id:"1-4",t:"타겟팅 성별",tag:"기존",L:[
+  "전체 / 남자 / 여자 중 1개 선택 (라디오)",
+  ["-","전체 선택 시 전달 값: 남자,여자"],
+  "AI 추천 클릭 시 선택값을 프롬프트의 광고 대상 성별로 전달",
+  ["-","전달 값 이름: targetGender"]]},
+ {id:"1-5",t:"타겟팅 나이",tag:"기존",L:[
+  "드롭다운에서 연령대 선택 (~13세부터 65세 이상까지 9개 구간)",
+  ["-","선택한 연령대는 오른쪽 아래에 칩으로 표시"],
+  ["-","칩의 x 클릭 시 선택 해제"],
+  "AI 추천 클릭 시 선택한 연령대를 프롬프트의 광고 대상 연령대로 전달",
+  ["-","전달 값 이름: targetAge"],
+  ["-","전달 값 예: 25세 이상 27세 이하"]]},
+ {id:"1-6",t:"태그 추가",tag:"변경",L:[
+  "화면 진입 시 광고주 핵심 키워드를 태그로 미리 입력",
+  ["-","출처: 광고주센터 > 광고주 광고 설정 > 키워드 설정 > 핵심 키워드"],
+  ["-","핵심 키워드 조회 API 신규 추가 필요"],
+  "태그 입력 후 엔터 → 태그로 추가",
+  ["-","태그 최대 10개 사용 가능"],
+  "핵심 키워드 태그도 x 클릭 시 삭제 가능",
+  "AI 추천 클릭 시 태그를 프롬프트의 광고 키워드로 전달",
+  ["-","전달 값 이름: adHashTag"],
+  "핵심 키워드가 없는 광고주는 빈 칸으로 노출됨"]},
+ {id:"1-7",t:"광고주 기존 카피",tag:"신규",L:[
+  "광고주가 이미 쓰고 있는 카피를 입력하는 칸",
+  ["-","입력은 선택 사항"],
+  ["-","말투·표현의 참고용으로 AI 추천 프롬프트에 전달"],
+  "글자 수 제한: 50자",
+  ["-","사용 가능 특수 문자: !@#$%^&*()-+=-\"'?"],
+  ["-","사용 가능 특수 문자 외의 문자를 입력하고 [AI 추천] 클릭 시"],
+  ["i","얼럿 노출"],
+  ["i","입력칸 하단에 문구 노출: *사용가능한 특수 문자는 !@#$%^&*()-+=-\"'? 입니다."]]},
+ {id:"1-8",t:"AI 추천 버튼",tag:"변경",L:[
+  "클릭 시 카피 칸 5개 모두에 대해 후보 3개씩 요청",
+  "서버 검수 후 후보를 2-4에 모두 노출",
+  ["-","AI 검수는 글자 수만 확인"],
+  ["-","해당 버튼은 총 3회 클릭 가능"],
+  ["i","최초 시도 후 2번의 시도를 더 할 수 있음"],
+  ["i","단, 세션 만료 시 재시도 가능"]]},
+ {id:"2",t:"AI 카피 등록",tag:"변경",L:[
+  "카피 그룹명과 카피 문구 5개를 확정하는 영역"]},
+ {id:"2-1",t:"카피 그룹명",tag:"기존",L:[
+  "카피 그룹 이름 입력칸",
+  ["※","필수 입력 등 그 밖의 동작은 현행 유지"]]},
+ {id:"2-2",t:"카피 문구 (1)~(5) 입력칸",tag:"변경",L:[
+  "칸마다 글자 수 범위를 placeholder로 안내",
+  ["-","1번 3~7자"],
+  ["-","2번 8~13자"],
+  ["-","3번 15~25자"],
+  ["-","4번 20~40자"],
+  ["-","5번 20~40자"],
+  "후보 선택 시 입력칸에 값 채움",
+  ["-","채워진 값도 직접 수정 가능"],
+  ["-","직접 수정 시 후보 선택 해제"],
+  "범위를 벗어난 값 → 빨간 테두리 표시",
+  ["-","입력한 글자를 자르지 않고 그대로 유지"]]},
+ {id:"2-3",t:"글자 수 표시",tag:"변경",L:[
+  "현재 글자 수 / 허용 범위 표시 (띄어쓰기 포함)",
+  ["-","허용 최대 글자 수 초과 → 글자 수 빨간색"],
+  ["-","그 외 → 초록색"]]},
+ {id:"2-4",t:"후보 목록",tag:"신규",L:[
+  "AI 추천 후 칸마다 후보 3개를 라디오 버튼으로 노출",
+  ["-","후보 오른쪽에 글자 수 표시"],
+  ["-","글자 수가 칸 범위 밖인 후보는 글자 수를 빨간색으로 표시"],
+  ["-","범위 밖 후보도 라디오 선택 가능 (사람이 고쳐 씀)"],
+  "라디오 선택 시 위 입력칸에 채움 (칸마다 1개만 선택)",
+  ["-","채운 값이 범위 밖이면 2-2·2-5 표시"]]},
+ {id:"2-5",t:"글자 수 초과 안내",tag:"변경",L:[
+  "기존: 글자 수 초과 시 작성 불가",
+  "변경: 글자 수 초과 시 입력칸 테두리 붉은색 + 입력칸 하단에 문구 노출",
+  ["-","문구: *글자수가 초과되었습니다"],
+  ["-","입력한 글자는 자르지 않고 그대로 유지"],
+  ["※","직접 입력한 경우와 후보를 선택해 채운 경우 모두 해당"]]},
+ {id:"2-6",t:"저장 버튼",tag:"변경",L:[
+  "클릭 시 5개 칸의 글자 수 범위만 유효성 검사",
+  ["-","서버 재검사는 하지 않음"],
+  ["-","금지 문자·질문형·같은 단어 3번 이상 반복은 서버에서 검사하지 않음"],
+  "모든 칸 통과 → 카피 그룹 저장",
+  "유효성 검사 실패 → 저장 불가",
+  ["-","문제가 있는 칸을 알림으로 안내"],
+  ["※","저장 불가 안내 문구는 미정"]]}
+];
+
+// ===== 렌더 =====
+const TAGC={"기존":"old","변경":"chg","신규":"new"};
+const itemsEl=document.getElementById("items");
+itemsEl.innerHTML=ITEMS.map(it=>{
+  let n=-1,m=0,r=0;const ROM=["i","ii","iii","iv","v","vi"];
+  const esc=t=>String(t).replace(/&(?!(gt|lt|amp);)/g,"&amp;").replace(/</g,"&lt;");
+  const lines=it.L.map(x=>{
+    if(typeof x==="string"){n++;m=0;r=0;return `<div class="l1">${String.fromCharCode(97+n)}. ${esc(x)}</div>`}
+    if(x[0]==="-"){m++;r=0;return `<div class="l2"><span class="lb">${String.fromCharCode(97+n)}-${m}.</span><span>${esc(x[1])}</span></div>`}
+    if(x[0]==="i"){return `<div class="l3"><span class="lb">${ROM[r++]}.</span><span>${esc(x[1])}</span></div>`}
+    return `<div class="nt"><span class="lb">※</span><span>${esc(x[1])}</span></div>`;
+  }).join("");
+  return `<section class="it" id="d-${it.id}" data-id="${it.id}"><div class="t">[${it.id}. ${it.t}]<span class="tg ${TAGC[it.tag]}">${it.tag}</span></div><div class="desc">${lines}</div></section>`;
+}).join("");
+
+// ===== 배지 ↔ 설명 연결 =====
+function flash(el){el.classList.remove("hl");void el.offsetWidth;el.classList.add("hl")}
+document.querySelectorAll(".bg").forEach(b=>b.addEventListener("click",e=>{
+  e.stopPropagation();
+  const t=document.getElementById("d-"+b.dataset.id);
+  if(!t) return;
+  t.scrollIntoView({behavior:"smooth",block:"start"});
+  flash(t);
+}));
+document.querySelectorAll(".it .t").forEach(h=>h.addEventListener("click",()=>{
+  const id=h.parentNode.dataset.id;
+  const b=document.querySelector('.bg[data-id="'+id+'"]');
+  if(!b) return;
+  b.parentNode.scrollIntoView({behavior:"smooth",block:"center"});
+  b.classList.add("pulse");setTimeout(()=>b.classList.remove("pulse"),1600);
+}));
+
+// ===== 검증 (스크립트로 실제 계산) =====
+const badges=[...document.querySelectorAll(".bg")].map(b=>b.dataset.id);
+const itemIds=ITEMS.map(i=>i.id);
+const dup=a=>a.filter((x,i)=>a.indexOf(x)!==i);
+const dupBadge=dup(badges),dupItem=dup(itemIds);
+const brokenB=badges.filter(id=>!itemIds.includes(id));      // 배지는 있는데 설명이 없음
+const brokenI=itemIds.filter(id=>!badges.includes(id));      // 설명은 있는데 배지가 없음
+const lines=[];
+ITEMS.forEach(i=>i.L.forEach(x=>lines.push(typeof x==="string"?x:x[1])));
+const BAN=/(합니다|한다|해요|됩니다|입니다|하며|하고|하면서|이며)$/;
+const nEnd=lines.filter(s=>BAN.test(s.trim())).length;
+const nDot=lines.filter(s=>/\.$/.test(s.trim())&&!/문구 노출:/.test(s)).length;
+const nTwo=lines.filter(s=>/다\.\s/.test(s)||/요\.\s/.test(s)).length;
+const cls=n=>n===0?"ok":"ng";
+document.getElementById("vh").innerHTML=
+ `<div class="row2"><b>검증</b><span>배지 ${badges.length}</span><span>설명 항목 ${ITEMS.length}</span>`
+ +`<span>끊긴 링크 <span class="${cls(brokenB.length+brokenI.length)}">${brokenB.length+brokenI.length}</span></span>`
+ +`<span>중복 id <span class="${cls(dupBadge.length+dupItem.length)}">${dupBadge.length+dupItem.length}</span></span></div>`
+ +`<div class="row2"><b>문체</b><span>서술형 어미 <span class="${cls(nEnd)}">${nEnd}</span></span>`
+ +`<span>문장 끝 마침표 <span class="${cls(nDot)}">${nDot}</span></span>`
+ +`<span>한 줄 두 문장 <span class="${cls(nTwo)}">${nTwo}</span></span></div>`
+ +(brokenB.length+brokenI.length?`<div class="ng">끊김: ${[...brokenB,...brokenI].join(", ")}</div>`:"");
+<\/script>
+</body></html>
+</script>
+</div>
 
 <script>
 const KEY = "copyPlanLastTab";
@@ -380,7 +936,8 @@ document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dat
 let last = "overview";
 try { last = localStorage.getItem(KEY) || "overview"; } catch(e) {}
 if (!document.getElementById(last)) last = "overview";
-document.getElementById("demoFrame").srcdoc = document.getElementById("demoSrc").textContent;
+document.getElementById("demoFrame").srcdoc = document.getElementById("demoSrc").textContent.split("<\\/script>").join("<" + "/script>");
+document.getElementById("specFrame").srcdoc = document.getElementById("specSrc").textContent.split("<\\/script>").join("<" + "/script>");
 show(last);
 </script>
 </body>
