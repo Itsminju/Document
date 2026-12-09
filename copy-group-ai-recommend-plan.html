@@ -22,6 +22,9 @@ body{margin:0;background:var(--bg);color:var(--text);
 .tab.on{color:var(--brand);border-bottom-color:var(--brand)}
 .page{display:none;max-width:1040px;margin:0 auto;padding:24px 20px 64px}
 .page.on{display:block}
+.page.wide{max-width:1400px}
+.demo-note{font-size:12px;color:var(--sub);margin-bottom:8px}
+.frame{width:100%;height:860px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-bottom:16px}
 .card h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
 .no{background:var(--brand);color:#fff;font-size:12px;padding:1px 8px;border-radius:4px}
@@ -30,6 +33,15 @@ body{margin:0;background:var(--bg);color:var(--text);
 .kpi{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:#fafbfc}
 .kpi b{display:block;font-size:26px;color:var(--brand);line-height:1.2}
 .kpi span{color:var(--sub);font-size:13px}
+.flowchart{width:100%;max-width:1072px;display:block;margin:0 auto 6px}
+.fp{fill:#fff;stroke:#98a2b3;stroke-width:1.2}
+.fe{fill:#2563eb}
+.fd{fill:#fffaeb;stroke:#dc6803;stroke-width:1.2}
+.fa{fill:none;stroke:#667085;stroke-width:1.4}
+.ft{font-size:12px;fill:#1d2433;font-family:inherit}
+.ft.fs{font-size:10.5px;fill:#667085}
+.ft.fw{fill:#fff;font-weight:600}
+.fl{font-size:11px;fill:#d92d20;font-weight:600;font-family:inherit}
 .sub{font-size:13px;margin:16px 0 8px}
 .sum{margin:0;padding-left:20px}
 .sum li{margin-bottom:6px}
@@ -175,19 +187,64 @@ th{background:#f2f4f7;font-weight:600}
 
   <div class="card">
     <h2><span class="no">05</span>핵심 로직 / 분류 구조</h2>
-    <div class="flow">
-      <div class="step"><b>① 입력</b>태그, 업종, 광고 대상, 기존 카피</div><span class="arrow">▶</span>
-      <div class="step"><b>② AI 호출</b>칸마다 후보 3개 요청</div><span class="arrow">▶</span>
-      <div class="step"><b>③ 서버 검사</b>글자 수 등 4가지 검사</div><span class="arrow">▶</span>
-      <div class="step"><b>④ 후보 노출</b>칸마다 통과 후보를 모두 표시 (최대 3개)</div><span class="arrow">▶</span>
-      <div class="step"><b>⑤ 사용자 선택</b>칸마다 후보 1개를 클릭해 입력</div>
-    </div>
-    <div class="flow">
-      <div class="step fail"><b>③ 통과 후보 0개인 칸</b>검사에서 모두 탈락</div><span class="arrow">▶</span>
-      <div class="step fail"><b>재시도</b>그 칸만 최대 2회</div><span class="arrow">▶</span>
-      <div class="step fail"><b>그래도 0개</b>추천 없는 칸으로 표시</div><span class="arrow">▶</span>
-      <div class="step"><b>저장 시</b>서버가 글자 수 재검사</div>
-    </div>
+    <svg class="flowchart" viewBox="0 0 1072 385" role="img" aria-label="AI 카피 추천 흐름도">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#667085"/></marker></defs>
+      <rect x="10" y="75" width="70" height="30" rx="15" class="fe"/>
+      <text x="45" y="95" text-anchor="middle" class="ft fw">시작</text>
+      <path d="M80 90 H106" class="fa" marker-end="url(#ah)"/>
+      <rect x="106" y="65" width="130" height="50" rx="4" class="fp"/>
+      <text x="171" y="86" text-anchor="middle" class="ft ">AI 호출</text>
+      <text x="171" y="102" text-anchor="middle" class="ft fs">칸마다 후보 3개 요청</text>
+      <path d="M236 90 H262" class="fa" marker-end="url(#ah)"/>
+      <rect x="262" y="65" width="110" height="50" rx="4" class="fp"/>
+      <text x="317" y="86" text-anchor="middle" class="ft ">서버 검사</text>
+      <text x="317" y="102" text-anchor="middle" class="ft fs">글자 수 등 4가지</text>
+      <path d="M372 90 H398" class="fa" marker-end="url(#ah)"/>
+      <polygon points="463,48 528,90 463,132 398,90" class="fd"/>
+      <text x="463" y="87" text-anchor="middle" class="ft ">통과 후보</text>
+      <text x="463" y="103" text-anchor="middle" class="ft ">있는가? (칸별)</text>
+      <path d="M528 90 H554" class="fa" marker-end="url(#ah)"/>
+      <text x="541" y="82" text-anchor="middle" class="fl">예</text>
+      <rect x="554" y="65" width="110" height="50" rx="4" class="fp"/>
+      <text x="609" y="86" text-anchor="middle" class="ft ">후보 노출</text>
+      <text x="609" y="102" text-anchor="middle" class="ft fs">칸마다 최대 3개 표시</text>
+      <path d="M664 90 H690" class="fa" marker-end="url(#ah)"/>
+      <rect x="690" y="65" width="120" height="50" rx="4" class="fp"/>
+      <text x="750" y="86" text-anchor="middle" class="ft ">사용자 선택·입력</text>
+      <text x="750" y="102" text-anchor="middle" class="ft fs">후보 클릭·직접 입력</text>
+      <path d="M810 90 H836" class="fa" marker-end="url(#ah)"/>
+      <polygon points="901,48 966,90 901,132 836,90" class="fd"/>
+      <text x="901" y="87" text-anchor="middle" class="ft ">저장 시 재검사</text>
+      <text x="901" y="103" text-anchor="middle" class="ft ">통과?</text>
+      <path d="M966 90 H992" class="fa" marker-end="url(#ah)"/>
+      <text x="979" y="82" text-anchor="middle" class="fl">예</text>
+      <rect x="992" y="75" width="70" height="30" rx="15" class="fe"/>
+      <text x="1027" y="95" text-anchor="middle" class="ft fw">종료</text>
+      <path d="M463 132 V188" class="fa" marker-end="url(#ah)"/>
+      <text x="471" y="162" text-anchor="start" class="fl">아니오</text>
+      <polygon points="463,188 528,230 463,272 398,230" class="fd"/>
+      <text x="463" y="227" text-anchor="middle" class="ft ">재시도</text>
+      <text x="463" y="243" text-anchor="middle" class="ft ">2회 미만?</text>
+      <path d="M398 230 H372" class="fa" marker-end="url(#ah)"/>
+      <text x="385" y="222" text-anchor="middle" class="fl">예</text>
+      <rect x="262" y="205" width="110" height="50" rx="4" class="fp"/>
+      <text x="317" y="226" text-anchor="middle" class="ft ">AI 재호출</text>
+      <text x="317" y="242" text-anchor="middle" class="ft fs">그 칸만 다시 요청</text>
+      <path d="M317 205 V115" class="fa" marker-end="url(#ah)"/>
+      <path d="M463 272 V320" class="fa" marker-end="url(#ah)"/>
+      <text x="471" y="296" text-anchor="start" class="fl">아니오</text>
+      <rect x="408" y="320" width="110" height="50" rx="4" class="fp"/>
+      <text x="463" y="341" text-anchor="middle" class="ft ">추천 없는 칸</text>
+      <text x="463" y="357" text-anchor="middle" class="ft fs">그 칸은 직접 입력</text>
+      <path d="M518 345 H750" class="fa"/>
+      <path d="M750 345 V115" class="fa" marker-end="url(#ah)"/>
+      <path d="M901 132 V205" class="fa" marker-end="url(#ah)"/>
+      <text x="909" y="162" text-anchor="start" class="fl">아니오</text>
+      <rect x="841" y="205" width="120" height="50" rx="4" class="fp"/>
+      <text x="901" y="226" text-anchor="middle" class="ft ">알림 표시</text>
+      <text x="901" y="242" text-anchor="middle" class="ft fs">범위 밖 칸 수정 요청</text>
+      <path d="M841 230 H750" class="fa"/>
+    </svg>
     <table>
       <tr><th style="width:170px">서버 검사 항목</th><th>기준</th><th style="width:120px">요구사항</th></tr>
       <tr><td>글자 수 범위</td><td>칸별 범위 안 (띄어쓰기 포함)</td><td>R4, R5</td></tr>
@@ -221,17 +278,18 @@ th{background:#f2f4f7;font-weight:600}
           <li>대상 화면: 모비온 v4 신규 화면(adver-v4-frontend)만, Laravel 변경 없음</li>
           <li>모비티브에서 카피 등록은 막고 목록·수정은 유지</li>
           <li>태그에 핵심 키워드 미리 입력, 광고주 기존 카피 입력란 추가</li>
+          <li>모비티브에서 핵심 키워드를 가져오지 않음 (모비티브와 연동을 끊고 사용하지 않을 예정)</li>
+          <li>모비티브는 데이터 확인만 하는 방향</li>
+          <li>통과 후보가 1~2개뿐인 칸은 있는 만큼만 보여줌</li>
         </ul>
       </div>
       <div>
-        <h3 style="font-size:13px;margin:0 0 6px"><span class="tag t-or">남음</span>남은 일</h3>
+        <h3 style="font-size:13px;margin:0 0 6px"><span class="tag t-or">남은 일</span>미정·확인 필요</h3>
         <ul>
-          <li>모비티브가 핵심 키워드를 가져오는 방법 확인 (현재 모비티브는 해당 API 미호출)</li>
-          <li>신규 화면에서 생성 후 모비티브 iframe 이어 쓰기 여부 확인</li>
-          <li>통과 후보가 1~2개뿐인 칸 처리: 있는 만큼만 보여줄지, 3개가 될 때까지 재시도할지 결정</li>
-          <li>temperature 값(기본 0.7, 재시도 상향 폭) 테스트 후 확정</li>
+          <li>모비티브의 통계 등을 얼마나 사용하는지 확인 필요 (예: 카피별 클릭률 관리)</li>
+          <li>모비티브를 사용하지 않는 경우 신규 화면의 모비티브 iframe까지 함께 작업이 필요한지 확인</li>
+          <li>모비티브 연동을 끊는 경우 위 결정 사항(모비티브 프롬프트·서버 변경, 카피 등록 차단)의 범위 재정리 필요</li>
           <li>범위 밖 칸이 남은 상태에서 저장 버튼이 막히는지 확인</li>
-          <li>질문형 판정 기준 확정 (물음표 + 일부 어미, 오탐 방지)</li>
           <li>GPT 사용량 기록 도입 후 실제 비용 확인</li>
         </ul>
       </div>
@@ -240,7 +298,73 @@ th{background:#f2f4f7;font-weight:600}
 </div>
 
 <!-- ============ 탭 2, 3 (작성 예정) ============ -->
-<div class="page" id="demo"><div class="ph">데모 탭은 아직 작성 전임 (개요 확정 후 작성)</div></div>
+<div class="page wide" id="demo">
+  <div class="demo-note">현행 화면 재현 (그림만, 동작 없음) · 광고그룹 생성 &gt; 카피 &gt; [+ 새로운 카피 등록하기] 클릭 시 열리는 패널 · 스크린샷에 보이지 않은 5번 칸 아래와 하단 영역은 확인 필요</div>
+  <iframe id="demoFrame" class="frame" title="현행 화면 데모"></iframe>
+  <script type="text/template" id="demoSrc"><!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f6;font-family:"Noto Sans KR","Malgun Gothic",sans-serif;font-size:13px;color:#333}
+.head{height:56px;background:#fff;border-bottom:1px solid #ddd;display:flex;align-items:center;gap:14px;padding:0 18px}
+.head .x{width:18px;height:18px;position:relative}
+.head .x:before,.head .x:after{content:"";position:absolute;left:8px;top:-1px;width:2px;height:20px;background:#555}
+.head .x:before{transform:rotate(45deg)}.head .x:after{transform:rotate(-45deg)}
+.head h1{margin:0;font-size:20px;font-weight:700;color:#333}
+.wrap{padding:6px 4px 20px}
+.card{background:#fff;border:1px solid #e4e4e4;border-radius:6px;margin:0 0 26px;padding:24px 28px 22px}
+.card.sh{box-shadow:0 3px 6px rgba(0,0,0,.18)}
+.card h2{margin:0 0 22px;padding-bottom:10px;border-bottom:1px solid #ddd;font-size:15px;font-weight:700;color:#444}
+.grid{display:grid;grid-template-columns:140px minmax(0,360px) 90px 140px minmax(0,360px);row-gap:12px;align-items:center;padding:0 14px}
+.grid .l{color:#444;font-size:13px}
+.in{height:27px;border:1px solid #ccc;border-radius:3px;background:#fff;padding:0 13px;display:flex;align-items:center;color:#333;font-size:13px}
+.in.ro{background:#f6f6f6;color:#888}
+.in.ph{color:#bbb;font-size:12.5px}
+.sel{justify-content:space-between;padding:0 18px;height:27px;font-size:14px}
+.sel i{width:7px;height:7px;border-right:1.5px solid #333;border-bottom:1.5px solid #333;transform:rotate(45deg);margin-top:-3px}
+.radios{display:flex;gap:16px;align-items:center}
+.radios label{display:flex;align-items:center;gap:7px;color:#444}
+.rd{width:15px;height:15px;border-radius:50%;border:1px solid #ccc;background:#fff;position:relative}
+.rd.on{border-color:#4a9a2b}.rd.on:after{content:"";position:absolute;left:3px;top:3px;width:7px;height:7px;border-radius:50%;background:#4a9a2b}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #ccc;background:#f1f1f1;border-radius:14px;padding:3px 9px;font-size:12px;color:#222}
+.xc{width:13px;height:13px;border:1px solid #999;border-radius:50%;position:relative;display:inline-block;flex:none}
+.xc:before,.xc:after{content:"";position:absolute;left:5px;top:2px;width:1px;height:7px;background:#999}
+.xc:before{transform:rotate(45deg)}.xc:after{transform:rotate(-45deg)}
+.btnrow{border-top:1px solid #ddd;margin-top:28px;padding-top:26px;text-align:center}
+.btn{display:inline-block;background:#87b650;color:#fff;font-weight:700;font-size:14px;border-radius:3px;padding:6px 32px}
+.row{display:flex;align-items:center;margin:0 0 28px;padding-left:14px}
+.row .l{width:81px;color:#444}
+.row .box{width:448px;position:relative}
+.row .box .in{height:27px;padding-right:30px}
+.row .box .xc{position:absolute;right:5px;top:7px}
+.row .box .in.red{border-color:#e8606a}
+.cnt{margin-left:9px;font-size:12px;color:#444}.cnt b{color:#7cb342;font-weight:700}
+</style></head><body>
+<div class="head"><span class="x"></span><h1>카피 추가</h1></div>
+<div class="wrap">
+ <div class="card sh">
+  <h2>AI 카피 추천 셋팅</h2>
+  <div class="grid">
+   <span class="l">회사명</span><div class="in">카테고리테스트</div><span></span><span class="l">회사 카테고리</span><div class="in ro">생활 &gt; 애완 &gt; 애완용품</div>
+   <span class="l">광고 목적</span><div class="radios"><label><span class="rd on"></span>브랜딩</label><label><span class="rd"></span>유입</label><label><span class="rd"></span>전환</label></div><span></span><span class="l">타겟팅 성별</span><div class="radios"><label><span class="rd"></span>전체</label><label><span class="rd on"></span>남자</label><label><span class="rd"></span>여자</label></div>
+   <span class="l">타겟팅 나이</span><div class="in sel">전체<i></i></div><span></span><span></span><div><span class="chip">25~27 <span class="xc"></span></span></div>
+   <span class="l">태그 추가</span><div class="in ph">태그 작성 후 엔터(ENTER)키를 눌러주세요.</div><span></span><span></span><span></span>
+  </div>
+  <div class="btnrow"><span class="btn">AI 추천</span></div>
+ </div>
+ <div class="card">
+  <h2>AI 카피 등록</h2>
+  <div class="row"><span class="l">카피 그룹명</span><div class="box" style="width:448px"><div class="in ph">그룹 이름을 입력해주세요.</div><span class="xc"></span></div></div>
+  <div class="row"><span class="l">카피 문구 (1)</span><div class="box"><div class="in ph red">카피 문구를 입력해주세요. (3~7자 이내)</div><span class="xc"></span></div><span class="cnt"><b>0자</b> / 3~7자 이내</span></div>
+  <div class="row"><span class="l">카피 문구 (2)</span><div class="box"><div class="in ph red">카피 문구를 입력해주세요. (8~13자 이내)</div><span class="xc"></span></div><span class="cnt"><b>0자</b> / 8~13자 이내</span></div>
+  <div class="row"><span class="l">카피 문구 (3)</span><div class="box"><div class="in ph red">카피 문구를 입력해주세요. (15~25자 이내)</div><span class="xc"></span></div><span class="cnt"><b>0자</b> / 15~25자 이내</span></div>
+  <div class="row"><span class="l">카피 문구 (4)</span><div class="box"><div class="in ph red">카피 문구를 입력해주세요. (20~40자 이내)</div><span class="xc"></span></div><span class="cnt"><b>0자</b> / 20~40자 이내</span></div>
+  <div class="row"><span class="l">카피 문구 (5)</span><div class="box"><div class="in ph red">카피 문구를 입력해주세요. (20~40자 이내)</div><span class="xc"></span></div><span class="cnt"><b>0자</b> / 20~40자 이내</span></div>
+ </div>
+</div>
+</body></html>
+</script>
+</div>
 <div class="page" id="spec"><div class="ph">화면설계서 탭은 아직 작성 전임 (개요 확정 후 작성)</div></div>
 
 <script>
@@ -256,6 +380,7 @@ document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dat
 let last = "overview";
 try { last = localStorage.getItem(KEY) || "overview"; } catch(e) {}
 if (!document.getElementById(last)) last = "overview";
+document.getElementById("demoFrame").srcdoc = document.getElementById("demoSrc").textContent;
 show(last);
 </script>
 </body>
