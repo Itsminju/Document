@@ -1,0 +1,57 @@
+name: Deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:      # Actions 탭에서 수동 실행 가능
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 사이트 폴더 구성 (하위 폴더의 html을 루트로 모음)
+        run: |
+          set -euo pipefail
+          mkdir _site
+          cp index.html _site/
+
+          # 숨김 폴더(.github 등)를 뺀 모든 1단계 하위 폴더를 자동으로 훑음
+          for dir in */; do
+            for f in "$dir"*.html; do
+              [ -e "$f" ] || continue          # html이 없는 폴더는 건너뜀
+              name=$(basename "$f")
+              case "$name" in
+                *.backup-*) continue ;;        # 백업 파일은 배포 제외
+              esac
+              # 폴더가 달라도 파일명이 같으면 덮어써지므로 중복이면 배포를 중단
+              if [ -e "_site/$name" ]; then
+                echo "중복 파일명: $name ($f)" >&2
+                exit 1
+              fi
+              cp "$f" "_site/$name"
+            done
+          done
+
+          echo "--- 배포 파일 목록 ---"
+          ls _site
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+      - id: deployment
+        uses: actions/deploy-pages@v4
