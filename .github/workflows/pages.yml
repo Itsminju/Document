@@ -3,7 +3,7 @@ name: Deploy Pages
 on:
   push:
     branches: [main]
-  workflow_dispatch:      # Actions 탭에서 수동 실행 가능
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -21,7 +21,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: 사이트 폴더 구성 (하위 폴더의 html을 루트로 모음)
         run: |
@@ -29,15 +29,17 @@ jobs:
           mkdir _site
           cp index.html _site/
 
-          # 숨김 폴더(.github 등)를 뺀 모든 1단계 하위 폴더를 자동으로 훑음
           for dir in */; do
+            # 결과 폴더 자신은 건너뜀 (안 하면 방금 복사한 파일을 중복으로 잡음)
+            if [ "$dir" = "_site/" ]; then
+              continue
+            fi
             for f in "$dir"*.html; do
-              [ -e "$f" ] || continue          # html이 없는 폴더는 건너뜀
+              [ -e "$f" ] || continue
               name=$(basename "$f")
               case "$name" in
-                *.backup-*) continue ;;        # 백업 파일은 배포 제외
+                *.backup-*) continue ;;
               esac
-              # 폴더가 달라도 파일명이 같으면 덮어써지므로 중복이면 배포를 중단
               if [ -e "_site/$name" ]; then
                 echo "중복 파일명: $name ($f)" >&2
                 exit 1
